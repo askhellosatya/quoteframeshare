@@ -118,6 +118,49 @@ function quoteframeshare_tag_has_class( $tags, $class_name ) {
 }
 
 /**
+ * CSS custom properties for the block's tablet and mobile overrides (the
+ * "responsive" attribute). Keep in sync with src/quote-frame-share/utils/responsive.js.
+ *
+ * @param mixed $responsive The block's "responsive" attribute.
+ * @return string Declarations such as "--qfs-m-quote:18px;", or ''.
+ */
+function quoteframeshare_responsive_vars( $responsive ) {
+	if ( ! is_array( $responsive ) ) {
+		return '';
+	}
+	$sizes   = array(
+		'quoteFontSize'    => array( 'quote', 10, 72 ),
+		'citationFontSize' => array( 'cite', 8, 48 ),
+		'padding'          => array( 'pad', 0, 96 ),
+		'btnSize'          => array( 'btn', 24, 96 ),
+		'borderRadius'     => array( 'radius', 0, 96 ),
+	);
+	$justify = array(
+		'left'   => 'flex-start',
+		'center' => 'center',
+		'right'  => 'flex-end',
+	);
+	$css     = '';
+	foreach ( array( 'desktop' => 'd', 'tablet' => 't', 'mobile' => 'm' ) as $device => $p ) {
+		$values = isset( $responsive[ $device ] ) && is_array( $responsive[ $device ] ) ? $responsive[ $device ] : array();
+		if ( 'desktop' !== $device ) {
+			foreach ( $sizes as $key => list( $suffix, $min, $max ) ) {
+				if ( isset( $values[ $key ] ) && is_numeric( $values[ $key ] ) ) {
+					$value = (float) $values[ $key ];
+					if ( $value >= $min && $value <= $max ) {
+						$css .= "--qfs-{$p}-{$suffix}:{$value}px;";
+					}
+				}
+			}
+		}
+		if ( isset( $values['textAlign'] ) && isset( $justify[ $values['textAlign'] ] ) ) {
+			$css .= "--qfs-{$p}-align:{$values['textAlign']};--qfs-{$p}-justify:{$justify[ $values['textAlign'] ]};";
+		}
+	}
+	return $css;
+}
+
+/**
  * Finish a QuoteFrameShare block on the front end.
  *
  * Works on the saved markup of every block version, so existing posts are
@@ -125,7 +168,8 @@ function quoteframeshare_tag_has_class( $tags, $class_name ) {
  * - enqueues the icon font and the copy/share script, only on pages with the block;
  * - fills in real share links, so they work without JavaScript;
  * - puts the copy and share controls back in the keyboard tab order, gives
- *   each an accessible name, and hides the decorative icons from screen readers.
+ *   each an accessible name, and hides the decorative icons from screen readers;
+ * - adds the tablet and mobile overrides as CSS custom properties.
  *
  * @param string $block_content Rendered block HTML.
  * @param array  $block         Parsed block.
@@ -164,6 +208,15 @@ function quoteframeshare_render_block( $block_content, $block ) {
 	);
 
 	$tags = new WP_HTML_Tag_Processor( $block_content );
+
+	// The block's root element carries the tablet and mobile overrides.
+	$vars = quoteframeshare_responsive_vars( isset( $attrs['responsive'] ) ? $attrs['responsive'] : null );
+	if ( '' !== $vars && $tags->next_tag() ) {
+		$style = (string) $tags->get_attribute( 'style' );
+		$style = '' === $style ? $vars : rtrim( $style, '; ' ) . ';' . $vars;
+		$tags->set_attribute( 'style', $style );
+	}
+
 	while ( $tags->next_tag() ) {
 		$tag = $tags->get_tag();
 		if ( 'I' === $tag ) {

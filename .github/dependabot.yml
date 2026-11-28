@@ -22,6 +22,11 @@ updates:
     groups:
       npm:
         patterns: ['*']
+    # The front end loads its own copy of Font Awesome 6 (assets/fontawesome),
+    # so the editor's copy stays on 6 too; upgrade both together by hand.
+    ignore:
+      - dependency-name: '@fortawesome/fontawesome-free'
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: build
     labels:

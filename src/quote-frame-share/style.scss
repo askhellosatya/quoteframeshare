@@ -218,3 +218,59 @@
         font-size: 1.6em;
     }
 }
+
+// Per-device overrides from the block's Responsive panel. The values arrive as
+// CSS custom properties on the block (set by the editor and, on the front end,
+// by quoteframeshare_render_block()); each rule applies only when its property
+// is set. !important is needed to beat the inline desktop styles.
+@mixin qfs-device-overrides($d) {
+    &[style*="--qfs-#{$d}-align"] {
+        text-align: var(--qfs-#{$d}-align) !important;
+
+        .qfs-actions {
+            justify-content: var(--qfs-#{$d}-justify) !important;
+        }
+    }
+
+    &[style*="--qfs-#{$d}-quote"] {
+        font-size: var(--qfs-#{$d}-quote) !important;
+    }
+
+    &[style*="--qfs-#{$d}-cite"] cite {
+        font-size: var(--qfs-#{$d}-cite) !important;
+    }
+
+    &[style*="--qfs-#{$d}-pad"] {
+        padding: var(--qfs-#{$d}-pad) !important;
+    }
+
+    &[style*="--qfs-#{$d}-radius"] {
+        border-radius: var(--qfs-#{$d}-radius) !important;
+    }
+
+    &[style*="--qfs-#{$d}-btn"] {
+        .qfs-share,
+        .qfs-copy {
+            width: var(--qfs-#{$d}-btn) !important;
+            height: var(--qfs-#{$d}-btn) !important;
+        }
+    }
+}
+
+.wp-block-satya-quoteframeshare {
+    @include qfs-device-overrides(d);
+}
+
+// Tablet: the editor's Tablet preview is 780px wide.
+@media (max-width: 1024px) {
+    .wp-block-satya-quoteframeshare {
+        @include qfs-device-overrides(t);
+    }
+}
+
+// Mobile: the editor's Mobile preview is 360px wide. Comes last, so it wins.
+@media (max-width: 600px) {
+    .wp-block-satya-quoteframeshare {
+        @include qfs-device-overrides(m);
+    }
+}
