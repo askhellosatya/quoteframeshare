@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 3.2.1
+Stable tag: 3.2.2
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -74,6 +74,11 @@ Works with any modern WordPress theme.
 5. Customize the border, spacing, and padding of your quote block using Gutenberg controls.
 
 == Changelog ==
+
+= 3.2.2 =
+
+* Add animated GIF in README (#12)
+* Enable Device-Specific Style Controls & Fluid Typography for Improved Mobile UX (#16)
 
 = 3.2.1 =
 * Use the editor's standard color, typography, spacing, border and shadow controls for the block
