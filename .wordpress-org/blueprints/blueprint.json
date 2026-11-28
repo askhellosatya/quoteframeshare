@@ -1,8 +1,13 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "QuoteFrameShare demo",
+    "description": "Installs the latest QuoteFrameShare release with a sample page of styled, shareable quotes.",
+    "author": "askhellosatya"
+  },
   "landingPage": "/wp-admin/post.php?post=6&action=edit",
   "preferredVersions": {
-    "php": "8.0",
+    "php": "8.3",
     "wp": "latest"
   },
   "login": true,
@@ -27,8 +32,8 @@
     {
       "step": "installPlugin",
       "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "quoteframeshare-blockquote-share-copy"
+        "resource": "url",
+        "url": "https://github.com/askhellosatya/quoteframeshare/releases/latest/download/quoteframeshare-blockquote-share-copy.zip"
       },
       "options": {
         "activate": true

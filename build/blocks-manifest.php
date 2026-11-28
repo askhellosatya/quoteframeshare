@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'satya/quoteframeshare',
-		'version' => '3.2.0.1',
+		'version' => '3.2.1',
 		'title' => 'Quote Frame Share',
 		'category' => 'widgets',
 		'icon' => 'format-quote',
@@ -18,7 +18,6 @@ return array(
 		),
 		'supports' => array(
 			'html' => false,
-			'interactivity' => true,
 			'anchor' => true,
 			'color' => array(
 				'background' => true,
@@ -129,7 +128,7 @@ return array(
 				'default' => 500
 			)
 		),
-		'textdomain' => 'quote-frame-share',
+		'textdomain' => 'quoteframeshare-blockquote-share-copy',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
