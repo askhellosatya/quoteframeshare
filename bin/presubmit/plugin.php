@@ -19,11 +19,14 @@ return array(
 
 	// Rendered on the front end: the block, with a quote and a citation.
 	'render'       => array(
-		'<!-- wp:satya/quoteframeshare {"quote":"Simplicity is the soul of efficiency.","citation":"Austin Freeman"} --><div class="wp-block-satya-quoteframeshare"><blockquote class="qfs-blockquote"><p>Simplicity is the soul of efficiency.</p><cite>Austin Freeman</cite></blockquote></div><!-- /wp:satya/quoteframeshare -->',
+		'<!-- wp:satya/quoteframeshare {"quote":"Simplicity is the soul of efficiency.","citation":"Austin Freeman"} --><blockquote class="wp-block-satya-quoteframeshare qfs-blockquote"><p>Simplicity is the soul of efficiency.</p><cite>Austin Freeman</cite><div class="qfs-actions"><button class="qfs-copy" type="button" tabindex="-1"><i class="fa fa-copy"></i></button><a class="qfs-share qfs-facebook" href="#" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-facebook-f"></i></a></div></blockquote><!-- /wp:satya/quoteframeshare -->',
 	),
 
 	// Extra checks on the rendered HTML.
 	'check_render' => static function ( $html ) {
-		return 'quote_text=' . ( false !== strpos( $html, 'Simplicity is the soul of efficiency.' ) ? 'yes' : 'no' );
+		return 'quote_text=' . ( false !== strpos( $html, 'Simplicity is the soul of efficiency.' ) ? 'yes' : 'no' )
+			. ' share_href=' . ( false !== strpos( $html, 'href="https://www.facebook.com/sharer/' ) ? 'yes' : 'no' )
+			. ' tabindex_left=' . substr_count( $html, 'tabindex="-1"' )
+			. ' aria_labels=' . substr_count( $html, 'aria-label=' );
 	},
 );

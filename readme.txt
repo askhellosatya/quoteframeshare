@@ -73,6 +73,12 @@ Works with any modern WordPress theme.
 == Changelog ==
 
 = 3.2.1 =
+* Use the editor's standard color, typography, spacing, border and shadow controls for the block
+* Copy and share buttons work with a keyboard and screen readers
+* Share links work without JavaScript
+* Load the block's styles and scripts only on pages that use it
+* Make the plugin translatable
+* Copy to clipboard works in more browsers
 * Use standard X.Y.Z version numbers
 * Block files can no longer be opened directly
 * Declare the minimum WordPress and PHP versions (PHP 8.3 or later)

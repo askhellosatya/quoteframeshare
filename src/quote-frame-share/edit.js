@@ -6,6 +6,7 @@ import {
 	ColorPalette,
 	Button,
 } from '@wordpress/components';
+import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
 	RichText,
@@ -64,28 +65,49 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title="Socials" initialOpen>
+				<PanelBody
+					title={ __(
+						'Socials',
+						'quoteframeshare-blockquote-share-copy'
+					) }
+					initialOpen
+				>
 					<ToggleControl
-						label="Show Copy Button"
+						label={ __(
+							'Show Copy Button',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						checked={ showCopy }
 						onChange={ ( val ) =>
 							setAttributes( { showCopy: val } )
 						}
 					/>
 					<SelectControl
-						label="Copy Icon"
+						label={ __(
+							'Copy Icon',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ copyIcon }
 						options={ [
 							{
-								label: 'Default (Copy)',
+								label: __(
+									'Default (Copy)',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-copy',
 							},
 							{
-								label: 'Clipboard',
+								label: __(
+									'Clipboard',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-clipboard',
 							},
 							{
-								label: 'Check',
+								label: __(
+									'Check',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-check',
 							},
 						] }
@@ -94,7 +116,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<ToggleControl
-						label="Show Facebook"
+						label={ __(
+							'Show Facebook',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						checked={ showFacebook }
 						onChange={ ( val ) =>
 							setAttributes( {
@@ -103,19 +128,31 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<SelectControl
-						label="Facebook Icon"
+						label={ __(
+							'Facebook Icon',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ facebookIcon }
 						options={ [
 							{
-								label: 'Default (f)',
+								label: __(
+									'Default (f)',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-facebook-f',
 							},
 							{
-								label: 'Square',
+								label: __(
+									'Square',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-facebook-square',
 							},
 							{
-								label: 'Circle',
+								label: __(
+									'Circle',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-facebook',
 							},
 						] }
@@ -126,7 +163,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<ToggleControl
-						label="Show WhatsApp"
+						label={ __(
+							'Show WhatsApp',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						checked={ showWhatsapp }
 						onChange={ ( val ) =>
 							setAttributes( {
@@ -135,15 +175,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<SelectControl
-						label="WhatsApp Icon"
+						label={ __(
+							'WhatsApp Icon',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ whatsappIcon }
 						options={ [
 							{
-								label: 'Default',
+								label: __(
+									'Default',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-whatsapp',
 							},
 							{
-								label: 'Square',
+								label: __(
+									'Square',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-whatsapp-square',
 							},
 						] }
@@ -154,7 +203,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<ToggleControl
-						label="Show Telegram"
+						label={ __(
+							'Show Telegram',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						checked={ showTelegram }
 						onChange={ ( val ) =>
 							setAttributes( {
@@ -163,15 +215,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<SelectControl
-						label="Telegram Icon"
+						label={ __(
+							'Telegram Icon',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ telegramIcon }
 						options={ [
 							{
-								label: 'Default',
+								label: __(
+									'Default',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-telegram',
 							},
 							{
-								label: 'Plane',
+								label: __(
+									'Plane',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-paper-plane',
 							},
 						] }
@@ -182,31 +243,49 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<ToggleControl
-						label="Show X (Twitter)"
+						label={ __(
+							'Show X (Twitter)',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						checked={ showX }
 						onChange={ ( val ) => setAttributes( { showX: val } ) }
 					/>
 					<SelectControl
-						label="X (Twitter) Icon"
+						label={ __(
+							'X (Twitter) Icon',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ xIcon }
 						options={ [
 							{
-								label: 'X (Twitter)',
+								label: __(
+									'X (Twitter)',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-x-twitter',
 							},
 							{
-								label: 'Twitter',
+								label: __(
+									'Twitter',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-twitter',
 							},
 							{
-								label: 'Twitter Square',
+								label: __(
+									'Twitter Square',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'fa-twitter-square',
 							},
 						] }
 						onChange={ ( val ) => setAttributes( { xIcon: val } ) }
 					/>
 					<RangeControl
-						label="Button Size (px)"
+						label={ __(
+							'Button Size (px)',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ btnSize }
 						min={ 40 }
 						max={ 100 }
@@ -218,9 +297,18 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 
 			<InspectorControls group="styles">
-				<PanelBody title="Citation" initialOpen={ false }>
+				<PanelBody
+					title={ __(
+						'Citation',
+						'quoteframeshare-blockquote-share-copy'
+					) }
+					initialOpen={ false }
+				>
 					<RangeControl
-						label="Font Size (px)"
+						label={ __(
+							'Font Size (px)',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ citationFontSize }
 						min={ 10 }
 						max={ 32 }
@@ -231,20 +319,38 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<SelectControl
-						label="Font Family"
+						label={ __(
+							'Font Family',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ citationFontFamily }
 						options={ [
 							{
-								label: 'Default',
+								label: __(
+									'Default',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'inherit',
 							},
-							{ label: 'Serif', value: 'serif' },
 							{
-								label: 'Sans-serif',
+								label: __(
+									'Serif',
+									'quoteframeshare-blockquote-share-copy'
+								),
+								value: 'serif',
+							},
+							{
+								label: __(
+									'Sans-serif',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'sans-serif',
 							},
 							{
-								label: 'Monospace',
+								label: __(
+									'Monospace',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'monospace',
 							},
 						] }
@@ -255,20 +361,38 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<SelectControl
-						label="Font Weight"
+						label={ __(
+							'Font Weight',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ citationFontWeight }
 						options={ [
 							{
-								label: 'Normal',
+								label: __(
+									'Normal',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'normal',
 							},
-							{ label: 'Bold', value: 'bold' },
 							{
-								label: 'Bolder',
+								label: __(
+									'Bold',
+									'quoteframeshare-blockquote-share-copy'
+								),
+								value: 'bold',
+							},
+							{
+								label: __(
+									'Bolder',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'bolder',
 							},
 							{
-								label: 'Light',
+								label: __(
+									'Light',
+									'quoteframeshare-blockquote-share-copy'
+								),
 								value: 'lighter',
 							},
 						] }
@@ -278,7 +402,12 @@ export default function Edit( { attributes, setAttributes } ) {
 							} )
 						}
 					/>
-					<p>Citation Text Color</p>
+					<p>
+						{ __(
+							'Citation Text Color',
+							'quoteframeshare-blockquote-share-copy'
+						) }
+					</p>
 					<ColorPalette
 						value={ citationColor }
 						onChange={ ( color ) =>
@@ -288,9 +417,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
-				<PanelBody title="Width" initialOpen={ false }>
+				<PanelBody
+					title={ __(
+						'Width',
+						'quoteframeshare-blockquote-share-copy'
+					) }
+					initialOpen={ false }
+				>
 					<RangeControl
-						label="Block Max Width (px)"
+						label={ __(
+							'Block Max Width (px)',
+							'quoteframeshare-blockquote-share-copy'
+						) }
 						value={ maxWidth }
 						min={ 300 }
 						max={ 900 }
@@ -307,13 +445,19 @@ export default function Edit( { attributes, setAttributes } ) {
 					tagName="p"
 					value={ quote }
 					onChange={ ( val ) => setAttributes( { quote: val } ) }
-					placeholder="Add quote…"
+					placeholder={ __(
+						'Add quote…',
+						'quoteframeshare-blockquote-share-copy'
+					) }
 				/>
 				<RichText
 					tagName="cite"
 					value={ citation }
 					onChange={ ( val ) => setAttributes( { citation: val } ) }
-					placeholder="Citation (optional)"
+					placeholder={ __(
+						'Citation (optional)',
+						'quoteframeshare-blockquote-share-copy'
+					) }
 					style={ {
 						fontSize: `${ citationFontSize }px`,
 						fontFamily: citationFontFamily,
@@ -407,7 +551,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						</a>
 					) }
 				</div>
-				{ copied && <div className="qfs-copied-alert">Copied!</div> }
+				{ copied && (
+					<div className="qfs-copied-alert" role="status">
+						{ __(
+							'Copied!',
+							'quoteframeshare-blockquote-share-copy'
+						) }
+					</div>
+				) }
 			</blockquote>
 		</>
 	);

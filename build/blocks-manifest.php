@@ -18,7 +18,6 @@ return array(
 		),
 		'supports' => array(
 			'html' => false,
-			'interactivity' => true,
 			'anchor' => true,
 			'color' => array(
 				'background' => true,
@@ -129,7 +128,7 @@ return array(
 				'default' => 500
 			)
 		),
-		'textdomain' => 'quote-frame-share',
+		'textdomain' => 'quoteframeshare-blockquote-share-copy',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
