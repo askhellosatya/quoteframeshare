@@ -128,6 +128,9 @@ Works with any modern WordPress theme.
 
 == Upgrade Notice ==
 
+= 3.2.3 =
+Readme and documentation updates. Includes the 3.2.2 Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones.
+
 = 3.2.2 =
 Adds a Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones. Existing quotes keep working; no changes needed.
 
