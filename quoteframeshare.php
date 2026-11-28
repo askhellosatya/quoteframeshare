@@ -10,6 +10,7 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 5.8
  * Requires PHP: 8.3
+ * Text Domain: quoteframeshare-blockquote-share-copy
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,18 +27,28 @@ if ( ! defined( 'QUOTEFRAMESHARE_VERSION' ) ) {
 
 
 /**
- * Enqueue Font Awesome for both frontend and editor.
+ * Register the front-end assets. They are enqueued only when a QuoteFrameShare
+ * block is rendered (see quoteframeshare_render_block()), not on every page.
+ * The editor gets its icons from the block's own editor stylesheet.
+ *
+ * @return void
  */
-function quoteframeshare_enqueue_fontawesome() {
-	wp_enqueue_style(
+function quoteframeshare_register_assets() {
+	wp_register_style(
 		'quoteframeshare-fontawesome',
 		plugins_url( 'assets/fontawesome/all.min.css', __FILE__ ),
 		array(),
 		'6.7.2'
 	);
+	wp_register_script(
+		'quoteframeshare-frontend',
+		plugins_url( 'assets/js/frontend.js', __FILE__ ),
+		array(),
+		QUOTEFRAMESHARE_VERSION,
+		true
+	);
 }
-add_action( 'wp_enqueue_scripts', 'quoteframeshare_enqueue_fontawesome' );
-add_action( 'enqueue_block_editor_assets', 'quoteframeshare_enqueue_fontawesome' );
+add_action( 'init', 'quoteframeshare_register_assets', 9 );
 
 /**
  * Register the QuoteFrameShare block.
@@ -79,18 +90,105 @@ function quoteframeshare_register_block() {
 add_action( 'init', 'quoteframeshare_register_block' );
 
 /**
- * Enqueue Custom script.
+ * Share URLs for one quote, as in assets/js/frontend.js.
  *
- * @return void
+ * @param string $text Quote text with its citation.
+ * @param string $url  URL of the page being shared.
+ * @return array<string, string> Share URL by network class (qfs-facebook, ...).
  */
-function quoteframeshare_enqueue_script() {
-
-	wp_enqueue_script(
-		'quoteframeshare-frontend',
-		plugins_url( 'assets/js/frontend.js', __FILE__ ),
-		array(),
-		QUOTEFRAMESHARE_VERSION,
-		true
+function quoteframeshare_share_urls( $text, $url ) {
+	return array(
+		'qfs-facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) . '&quote=' . rawurlencode( $text ),
+		'qfs-whatsapp' => 'https://wa.me/?text=' . rawurlencode( $text . ' ' . $url ),
+		'qfs-telegram' => 'https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $text ),
+		'qfs-x'        => 'https://twitter.com/intent/tweet?text=' . rawurlencode( $text . ' ' . $url ),
 	);
 }
-add_action( 'enqueue_block_assets', 'quoteframeshare_enqueue_script' );
+
+/**
+ * Whether the current tag has a class (WP_HTML_Tag_Processor::has_class() needs WordPress 6.4).
+ *
+ * @param WP_HTML_Tag_Processor $tags       Processor positioned on a tag.
+ * @param string                $class_name Class to look for.
+ * @return bool
+ */
+function quoteframeshare_tag_has_class( $tags, $class_name ) {
+	$classes = $tags->get_attribute( 'class' );
+	return is_string( $classes ) && in_array( $class_name, preg_split( '/\s+/', trim( $classes ) ), true );
+}
+
+/**
+ * Finish a QuoteFrameShare block on the front end.
+ *
+ * Works on the saved markup of every block version, so existing posts are
+ * fixed without being edited again:
+ * - enqueues the icon font and the copy/share script, only on pages with the block;
+ * - fills in real share links, so they work without JavaScript;
+ * - puts the copy and share controls back in the keyboard tab order, gives
+ *   each an accessible name, and hides the decorative icons from screen readers.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function quoteframeshare_render_block( $block_content, $block ) {
+	if ( 'satya/quoteframeshare' !== $block['blockName'] || is_admin() ) {
+		return $block_content;
+	}
+
+	wp_enqueue_style( 'quoteframeshare-fontawesome' );
+	wp_enqueue_script( 'quoteframeshare-frontend' );
+
+	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $block_content; // WordPress before 6.2: frontend.js still sets the links.
+	}
+
+	$attrs    = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+	$quote    = isset( $attrs['quote'] ) ? trim( wp_strip_all_tags( (string) $attrs['quote'] ) ) : '';
+	$citation = isset( $attrs['citation'] ) ? trim( wp_strip_all_tags( (string) $attrs['citation'] ) ) : '';
+	$text     = '"' . html_entity_decode( $quote, ENT_QUOTES, 'UTF-8' ) . '"';
+	if ( '' !== $citation ) {
+		$text .= ' — ' . html_entity_decode( $citation, ENT_QUOTES, 'UTF-8' );
+	}
+	$url  = (string) get_permalink(); // The post being shown, also inside archive loops.
+	$url  = '' !== $url ? $url : home_url( '/' );
+	$urls = quoteframeshare_share_urls( $text, $url );
+
+	/* translators: %s: social network name, such as Facebook. */
+	$share_label = __( 'Share on %s (opens in a new tab)', 'quoteframeshare-blockquote-share-copy' );
+	$networks    = array(
+		'qfs-facebook' => 'Facebook',
+		'qfs-whatsapp' => 'WhatsApp',
+		'qfs-telegram' => 'Telegram',
+		'qfs-x'        => 'X',
+	);
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	while ( $tags->next_tag() ) {
+		$tag = $tags->get_tag();
+		if ( 'I' === $tag ) {
+			$tags->set_attribute( 'aria-hidden', 'true' );
+			continue;
+		}
+		if ( 'BUTTON' === $tag && quoteframeshare_tag_has_class( $tags, 'qfs-copy' ) ) {
+			$tags->remove_attribute( 'tabindex' );
+			$tags->set_attribute( 'aria-label', __( 'Copy quote', 'quoteframeshare-blockquote-share-copy' ) );
+			$tags->set_attribute( 'data-copied', __( 'Copied!', 'quoteframeshare-blockquote-share-copy' ) );
+			$tags->set_attribute( 'data-copy-failed', __( 'Could not copy. Select the quote and copy it instead.', 'quoteframeshare-blockquote-share-copy' ) );
+			continue;
+		}
+		if ( 'A' === $tag ) {
+			foreach ( $networks as $class => $name ) {
+				if ( quoteframeshare_tag_has_class( $tags, $class ) ) {
+					$tags->remove_attribute( 'tabindex' );
+					$tags->set_attribute( 'href', esc_url_raw( $urls[ $class ] ) );
+					$tags->set_attribute( 'aria-label', sprintf( $share_label, $name ) );
+					break;
+				}
+			}
+		}
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block', 'quoteframeshare_render_block', 10, 2 );
