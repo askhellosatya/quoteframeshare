@@ -23,7 +23,7 @@
 	<arg name="cache" value=".phpcs.cache"/>
 
 	<!-- Minimum versions: keep in sync with readme.txt (Requires PHP, Requires at least). -->
-	<config name="testVersion" value="8.4-"/>
+	<config name="testVersion" value="8.3-"/>
 	<config name="minimum_wp_version" value="5.8"/>
 
 	<rule ref="WordPress"/>

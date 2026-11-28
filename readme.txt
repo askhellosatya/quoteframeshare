@@ -5,7 +5,7 @@ Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 5.8
 Tested up to: 7.1
 Stable tag: 3.2.1
-Requires PHP: 8.4
+Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,7 @@ Works with any modern WordPress theme.
 = 3.2.1 =
 * Use standard X.Y.Z version numbers
 * Block files can no longer be opened directly
+* Declare the minimum WordPress and PHP versions (PHP 8.3 or later)
 
 = 3.2.0.2 =
 - Changed the stable tag 

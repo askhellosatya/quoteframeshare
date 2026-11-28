@@ -7,7 +7,7 @@
 # Raise the level (max 10) as the code gets stricter.
 parameters:
 	level: 5
-	phpVersion: 80400
+	phpVersion: 80300
 	paths:
 		- quoteframeshare.php
 	bootstrapFiles:

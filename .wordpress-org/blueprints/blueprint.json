@@ -7,7 +7,7 @@
   },
   "landingPage": "/wp-admin/post.php?post=6&action=edit",
   "preferredVersions": {
-    "php": "8.4",
+    "php": "8.3",
     "wp": "latest"
   },
   "login": true,

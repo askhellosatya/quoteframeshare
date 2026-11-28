@@ -8,6 +8,8 @@
  * Plugin URI: https://wordpress.org/plugins/quoteframeshare-blockquote-share-copy/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Requires at least: 5.8
+ * Requires PHP: 8.3
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
