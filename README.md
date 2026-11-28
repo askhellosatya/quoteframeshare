@@ -5,7 +5,7 @@
 **Requires at least:** 5.8  
 **Tested up to:** 7.1
 
-**Stable tag:** 3.2.0.2  
+**Stable tag:** 3.2.2  
 **Requires PHP:** 8.3  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
@@ -43,6 +43,8 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 - **Copy to Clipboard:** With instant “Copied!” feedback.
 - **Social Share Buttons:** Toggle Facebook, WhatsApp, Telegram, and X (Twitter) per block.
 - **Font Awesome Icons:** Choose your icon; always in official brand colors.
+- **Responsive Controls:** Set font sizes, padding, button size, corner radius and alignment separately for desktop, tablet and mobile.
+- **Accessible:** Copy and share buttons work with a keyboard and screen readers, and share links work without JavaScript.
 - **Mobile Friendly:** Touch-optimized, inline icons, fully responsive.
 - **Multilingual:** Compatible with any language or script.
 - **Bundled Assets:** No external requests—for privacy and speed.
@@ -53,7 +55,7 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 
 1. **Add the Block:** Insert QuoteFrameShare in the editor.
 2. **Write Your Quote:** Enter your quote and (optionally) a citation.
-3. **Customize:** Style, typography, and social icons—all via sidebar controls.
+3. **Customize:** Social icons in the Settings tab; colors, typography, spacing, border, shadow and the Responsive panel in the Styles tab.
 4. **Share or Copy:** Visitors copy or share your quote with one click.
 
 ---
@@ -62,12 +64,18 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 
 ### Block Settings
 
-- **Settings Panel:**  
-  Toggle social icons, select Font Awesome icon, switch brand colors, copy button, typography, and colors.
-- **Style Panel:**  
-  Adjust padding, margin, border radius/style, shadow, and max width.
+- **Settings tab (Socials):**  
+  Show or hide the copy button and each share button, pick each Font Awesome icon, and set the button size.
+- **Styles tab:**  
+  Background and text color, typography (including your theme's font sizes and fluid typography), padding, margin, border and shadow, using the standard WordPress controls. Themes can set defaults in `theme.json`.
+- **Citation and Width panels:**  
+  Citation font size, family, weight and color, and the block's maximum width.
+- **Responsive panel:**  
+  Desktop, Tablet (up to 1024px) and Mobile (up to 600px) tabs. Tablet and Mobile override the quote and citation font size, padding, button size and corner radius; every device can set the alignment. Picking a tab switches the editor preview to that device.
 
 ### Social Sharing
+
+The share links are written into the page, so they work even without JavaScript, and each button has a screen-reader label.
 
 - **Facebook:** Shares quote + URL.
 - **WhatsApp:** Shares quote + URL (mobile optimized).
@@ -76,15 +84,18 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 
 ### Copy to Clipboard
 
-- Copies quote and citation (if present).
-- Displays a “Copied!” alert.
+- Copies quote and citation (if present), with a fallback for browsers or pages without the Clipboard API.
+- Shows a “Copied!” message (announced to screen readers), or a message if copying failed.
 
 ---
 
 ## FAQ
 
 **Can I customize the block style?**  
-Yes—change background, text, border, shadow, padding, margin, and typography for both quote and citation.
+Yes. The block uses the standard WordPress style controls in the block's Styles tab: background and text color, typography (including your theme's font sizes and fluid typography), padding, margin, border and shadow. Citation typography and the maximum width have their own panels in the same tab. Themes can also set defaults for the block in `theme.json`.
+
+**Can the quote look different on phones and tablets?**  
+Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mobile tabs you can set a smaller quote and citation font size, padding, button size and corner radius, and the alignment for each screen size. Picking a tab also switches the editor preview to that device.
 
 **Can I disable certain social icons?**  
 Absolutely. Toggle each icon in block settings.
@@ -130,6 +141,25 @@ Works with any modern WordPress theme.
 
 ## Changelog
 
+### 3.2.2
+- Responsive panel: tablet and mobile font sizes, padding, button size, corner radius, and alignment per device ([#16](https://github.com/askhellosatya/quoteframeshare/issues/16))
+- Animated demo in the README ([#12](https://github.com/askhellosatya/quoteframeshare/issues/12))
+
+### 3.2.1
+- Uses the editor's standard color, typography, spacing, border and shadow controls for the block
+- Copy and share buttons work with a keyboard and screen readers
+- Share links work without JavaScript
+- Loads the block's styles and scripts only on pages that use it
+- The plugin is translatable
+- Copy to clipboard works in more browsers
+- Standard X.Y.Z version numbers
+- Block files can no longer be opened directly
+- Declares the minimum WordPress and PHP versions (PHP 8.3 or later)
+
+### 3.2.0.2
+- Changed the stable tag
+- Changed the tested version for WordPress compatibility
+
 ### 3.2.0.1
 - Minor fix: Issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
 
@@ -163,6 +193,8 @@ Works with any modern WordPress theme.
 ---
 
 ## Upgrade Notice
+- **3.2.3:** Readme and documentation updates. Includes the 3.2.2 Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones.
+- **3.2.2:** Adds a Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones. Existing quotes keep working; no changes needed.
 - **3.2.0.1** Fixes issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
 - **3.2.0:** Fixes "Attempt Block Recovery" issue and improves styling, structure, and frontend script handling.
 - **2.1.8:** More customization, X (Twitter) icon, improved icons, copy alert.
@@ -172,10 +204,10 @@ Works with any modern WordPress theme.
 
 ## Installation
 
-1. Download or clone this repository.
-2. Upload the `quoteframeshare` folder to `/wp-content/plugins/`.
-3. Activate via WordPress admin.
-4. Add the QuoteFrameShare block in Gutenberg.
+1. In WordPress, go to **Plugins → Add New**, search for "QuoteFrameShare", then install and activate it. Or download `quoteframeshare-blockquote-share-copy.zip` from the [latest release](https://github.com/askhellosatya/quoteframeshare/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**.
+2. Add the **Quote Frame Share** block in the block editor.
+
+To work on the code, clone this repository and run `npm ci` and `npm run build` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ---
 ## Try it in your browser
@@ -194,7 +226,7 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
 - **Every PR closes an issue.** The *Linked issue* check fails a PR whose description has no `Closes #N`.
 - **CI** runs on every PR: PHP syntax, PHPCS and PHPStan (report-only for now), JS/CSS lint (report-only), the block build check and WordPress Plugin Check.
 - **Releases are automatic.** On each merge to `main`, the [Release workflow](.github/workflows/release.yml) releases only if the plugin zip would change (everything [`.distignore`](.distignore) doesn't exclude). It bumps the version (patch by default, or minor/major with the `release:minor` / `release:major` label), writes the version and changelog (one line per closed issue title) into `readme.txt` and the plugin header, tags `vX.Y.Z` and publishes a GitHub release with `quoteframeshare-blockquote-share-copy.zip` (the WordPress.org slug, so it installs into the same folder). Don't edit the version or changelog by hand; label dev-only issues `changelog:skip`.
-- **Deploys to WordPress.org are off by default.** The [Deploy workflow](.github/workflows/deploy.yml) uploads each release to WordPress.org SVN only while the repo variable `DEPLOY_ENABLED` is `true`.
+- **Each release is deployed to WordPress.org.** The [Deploy workflow](.github/workflows/deploy.yml) uploads it to WordPress.org SVN while the repo variable `DEPLOY_ENABLED` is `true` (it is now); set it to `false` to pause deploys.
 
 ---
 ## Contributors
