@@ -34,14 +34,16 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 * **Copy to Clipboard:** With instant “Copied!” feedback.
 * **Social Share Buttons:** Toggle Facebook, WhatsApp, Telegram, and X (Twitter) per block.
 * **Font Awesome Icons:** Choose your icon; always in official brand colors.
+* **Responsive Controls:** Set font sizes, padding, button size, corner radius and alignment separately for desktop, tablet and mobile.
+* **Accessible:** Copy and share buttons work with a keyboard and screen readers, and share links work without JavaScript.
 * **Mobile Friendly:** Touch-optimized, inline icons, fully responsive.
 * **Multilingual:** Compatible with any language or script.
 * **Bundled Assets:** No external requests—for privacy and speed.
 
 == Installation ==
 
-1. Download or clone this repository.
-2. Upload the `quoteframeshare` folder to `/wp-content/plugins/` or install the plugin 'QuoteFrameShare' through the WordPress plugins screen directly.
+1. In WordPress, go to Plugins → Add New and search for "QuoteFrameShare", or download the zip from the latest GitHub release.
+2. Install it from there, or upload the `quoteframeshare-blockquote-share-copy` folder to `/wp-content/plugins/`.
 3. Activate via WordPress admin.
 4. Add the Quote Frame Share block in Gutenberg.
 
@@ -125,6 +127,9 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.2.2 =
+Adds a Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones. Existing quotes keep working; no changes needed.
 
 = 3.2.0.2 =
 - Changed the stable tag 
