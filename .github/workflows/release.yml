@@ -78,10 +78,17 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --all --message "Release $TAG [skip ci]" --message "$(cat "$CHANGELOG_FILE")"
-          if ! git push origin HEAD:main; then
-            echo "::error::Could not push the release commit to main. Check that the RELEASE_DEPLOY_KEY secret and the 'release-bot' deploy key exist and that the 'Protect main' ruleset lets deploy keys bypass (bin/setup-github.sh sets this up), or that main has not moved during the run."
-            exit 1
+          # The files can already carry this version (a first release whose
+          # header and readme were set by hand): then there is nothing to
+          # commit, and the release tags main as it is.
+          if git diff --quiet; then
+            echo "Version and changelog for $TAG are already in place; nothing to commit."
+          else
+            git commit --all --message "Release $TAG [skip ci]" --message "$(cat "$CHANGELOG_FILE")"
+            if ! git push origin HEAD:main; then
+              echo "::error::Could not push the release commit to main. Check that the RELEASE_DEPLOY_KEY secret and the 'release-bot' deploy key exist and that the 'Protect main' ruleset lets deploy keys bypass (bin/setup-github.sh sets this up), or that main has not moved during the run."
+              exit 1
+            fi
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
         id: commit
