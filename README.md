@@ -20,6 +20,8 @@
 Designed for content creators, poets, authors, and storytellers, it’s perfect for showcasing quotes, testimonials, verses, or bite-sized wisdom.
 Lightweight, privacy-first, and compatible with any theme — this block plugin delivers fast performance without bloat or tracking. Whether you're sharing words that inspire or insights that convert, QuoteFrameShare helps you do it beautifully.
 
+![QuoteFrameShare demo: styling the quote block for desktop, tablet and mobile in the editor, copying a quote, and moving through the share buttons with the keyboard](.github/assets/demo.gif)
+
 ---
 
 ## Key Benefits

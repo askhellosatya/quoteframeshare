@@ -50,6 +50,9 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 = Can I customize the block style? =
 Yes! The block uses the standard WordPress style controls in the block's Styles tab: background and text color, typography (including your theme's font sizes and fluid typography), padding, margin, border and shadow. Citation typography and the maximum width have their own panels in the same tab. Themes can also set defaults for the block in theme.json.
 
+= Can the quote look different on phones and tablets? =
+Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mobile tabs you can set a smaller quote and citation font size, padding, button size and corner radius, and the alignment for each screen size. Picking a tab also switches the editor preview to that device.
+
 = Can I disable certain social icons? =
 Absolutely. Toggle each icon in block settings.
 

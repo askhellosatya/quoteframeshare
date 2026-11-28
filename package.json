@@ -6,7 +6,7 @@
 	"license": "GPL-2.0-or-later",
 	"private": true,
 	"engines": {
-		"node": "^20.19.0 || >=22.12.0"
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
 	},
 	"main": "build/index.js",
 	"scripts": {
@@ -21,11 +21,9 @@
 		"plugin-zip": "wp-scripts plugin-zip"
 	},
 	"devDependencies": {
-		"@wordpress/icons": "^10.26.0",
-		"@wordpress/scripts": "^30.12.0"
+		"@wordpress/scripts": "^37.2.0"
 	},
 	"dependencies": {
-		"@fortawesome/fontawesome-free": "^6.7.2",
-		"@wordpress/interactivity": "^6.19.0"
+		"@fortawesome/fontawesome-free": "^6.7.2"
 	}
 }

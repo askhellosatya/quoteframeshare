@@ -15,6 +15,8 @@ import {
 } from '@wordpress/block-editor';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import { getSocialBg } from './utils/getSocialBg';
+import { responsiveVars } from './utils/responsive';
+import ResponsivePanel from './responsive-panel';
 
 import './editor.scss';
 
@@ -48,13 +50,17 @@ export default function Edit( { attributes, setAttributes } ) {
 		citationFontWeight,
 		citationColor,
 		maxWidth,
+		responsive,
 		quote,
 		citation,
 	} = attributes;
 
 	const blockProps = useBlockProps( {
 		className: 'qfs-blockquote',
-		style: { maxWidth: maxWidth ? `${ maxWidth }px` : undefined },
+		style: {
+			maxWidth: maxWidth ? `${ maxWidth }px` : undefined,
+			...responsiveVars( responsive ),
+		},
 	} );
 
 	function showCopied() {
@@ -438,6 +444,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
+				<ResponsivePanel
+					responsive={ responsive }
+					setAttributes={ setAttributes }
+				/>
 			</InspectorControls>
 
 			<blockquote { ...blockProps }>
