@@ -1,18 +1,24 @@
 {
 	"name": "quoteframeshare",
-	"version": "3.2.0",
+	"version": "3.2.1",
 	"description": "Easily add bordered blockquotes with citations. Copy or share quotes on social media in one click. Lightweight, SEO-friendly Gutenberg plugin for beginners.",
 	"author": "[Satyam Vishwakarma](@hellosatya), [Harish Chouhan](@hchouhan), [Bhargav Bhandari (Bunty)](@bhargavbhandari90)",
 	"license": "GPL-2.0-or-later",
+	"private": true,
+	"engines": {
+		"node": "^20.19.0 || >=22.12.0"
+	},
 	"main": "build/index.js",
 	"scripts": {
 		"build": "wp-scripts build --blocks-manifest --experimental-modules",
-		"format": "wp-scripts format",
-		"lint:css": "wp-scripts lint-style",
-		"lint:js": "wp-scripts lint-js",
+		"postbuild": "node bin/asset-guard.js",
+		"start": "wp-scripts start --blocks-manifest --experimental-modules",
+		"lint": "npm run lint:js && npm run lint:css",
+		"lint:js": "wp-scripts lint-js src assets/js",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"format": "wp-scripts format src assets/js",
 		"packages-update": "wp-scripts packages-update",
-		"plugin-zip": "wp-scripts plugin-zip",
-		"start": "wp-scripts start --blocks-manifest --experimental-modules"
+		"plugin-zip": "wp-scripts plugin-zip"
 	},
 	"devDependencies": {
 		"@wordpress/icons": "^10.26.0",
