@@ -37,14 +37,33 @@ if [ -f readme.txt ]; then
 		echo "::notice::readme.txt has no 'Stable tag:' line; skipped"
 	fi
 
-	if grep -q '^== Changelog ==' readme.txt && grep -qE "^=[[:space:]]*v?${version//./\\.}[[:space:]]*=[[:space:]]*\$" readme.txt; then
+	# Look for an existing entry only inside the Changelog section: an
+	# "= X.Y.Z =" heading under == Upgrade Notice == is not a changelog entry.
+	changelog=$(awk '/^== Changelog ==/{f=1;next} /^== /{f=0} f' readme.txt)
+	if grep -q '^== Changelog ==' readme.txt && printf '%s\n' "$changelog" | grep -qE "^=[[:space:]]*v?${version//./\\.}[[:space:]]*=[[:space:]]*\$"; then
 		echo "::notice::readme.txt already has a changelog entry for $version; kept as is"
 	elif grep -q '^== Changelog ==' readme.txt; then
-		entry=$(printf '= %s =\n\n%s' "$version" "$(cat "$notes")")
+		# readme.txt is shown on WordPress.org, where "(#12)" means nothing:
+		# drop the issue numbers there (the GitHub release keeps them).
+		entry=$(printf '= %s =\n\n%s' "$version" "$(sed -E 's/[[:space:]]+\(#[0-9]+\)[[:space:]]*$//' "$notes")")
 		ENTRY="$entry" perl -0pi -e 's/^(== Changelog ==[ \t]*\n)\n*/$1\n$ENV{ENTRY}\n\n/m' readme.txt
 	else
 		echo "::warning::readme.txt has no '== Changelog ==' section; changelog not written"
 	fi
+fi
+
+# Block versions (block.json and the built manifest): WordPress uses them to
+# cache-bust the blocks' stylesheets.
+for f in $(git ls-files '*block.json' 'build/blocks-manifest.php' 2>/dev/null); do
+	case "$f" in
+		*block.json) VERSION="$version" perl -pi -e 's/^(\s*"version":\s*")[^"]*(")/${1}$ENV{VERSION}${2}/' "$f" ;;
+		*) VERSION="$version" perl -pi -e "s/('version'\s*=>\s*')[^']*(')/\${1}\$ENV{VERSION}\${2}/" "$f" ;;
+	esac
+done
+
+# The GitHub README's "**Stable tag:** X" line, when it has one.
+if [ -f README.md ] && grep -qE '^\*\*Stable tag:\*\*' README.md; then
+	VERSION="$version" perl -pi -e 's/^(\*\*Stable tag:\*\*[ \t]*)\S+/${1}$ENV{VERSION}/' README.md
 fi
 
 echo "Stamped $version into $main_file and readme.txt"
