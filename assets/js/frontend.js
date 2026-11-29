@@ -49,15 +49,20 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		status.className = 'qfs-copied-alert';
 		status.setAttribute( 'role', 'status' );
 		status.setAttribute( 'aria-live', 'polite' );
-		( block.querySelector( '.qfs-actions' ) || block ).appendChild(
-			status
-		);
+		// A row break before the message, so it always sits under the buttons.
+		const actions = block.querySelector( '.qfs-actions' ) || block;
+		const rowBreak = document.createElement( 'span' );
+		rowBreak.className = 'qfs-actions-break';
+		rowBreak.setAttribute( 'aria-hidden', 'true' );
+		actions.appendChild( rowBreak );
+		actions.appendChild( status );
 		let timer;
 
 		function announce( message, isError ) {
 			clearTimeout( timer );
 			status.classList.toggle( 'qfs-copy-failed', !! isError );
 			status.classList.add( 'is-visible' );
+			actions.classList.add( 'qfs-has-message' );
 			// Empty first, then set: repeating the same message is announced again.
 			status.textContent = '';
 			window.setTimeout( function () {
@@ -66,6 +71,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			timer = window.setTimeout(
 				function () {
 					status.classList.remove( 'is-visible' );
+					actions.classList.remove( 'qfs-has-message' );
 					status.textContent = '';
 				},
 				isError ? 4000 : 1500

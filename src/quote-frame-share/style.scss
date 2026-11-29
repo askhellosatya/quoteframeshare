@@ -125,6 +125,18 @@
         }
     }
 
+    // A full-width, zero-height flex item before the message, so the message
+    // always starts a new row. Shown only while a message is visible.
+    .qfs-actions-break {
+        display: none;
+        flex-basis: 100%;
+        height: 0;
+    }
+
+    .qfs-actions.qfs-has-message .qfs-actions-break {
+        display: block;
+    }
+
     .qfs-copied-alert {
         margin-top: 1em;
         color: #fff;
@@ -153,12 +165,9 @@
             animation: none;
         }
 
-        // Shown on its own row under the buttons, so they don't move.
+        // Shown on its own row under the buttons (after .qfs-actions-break).
         &.is-visible {
-            order: 99;
-            flex-basis: 100%;
-            max-width: max-content;
-            margin: 0.5em auto 0;
+            margin: 0 auto;
         }
 
         // A failed copy stays readable until it hides.
