@@ -165,6 +165,9 @@ Works with any modern WordPress theme.
 
 == Upgrade Notice ==
 
+= 3.2.8 =
+Fixes the position of the “Copied!” message: it now always shows on its own row under the buttons.
+
 = 3.2.7 =
 Themes can restyle the quote without !important, the plugin is smaller (no sourcemaps or empty editor stylesheet), and quotes added with 3.2.4 or 3.2.5 get the readable fallback the next time you update their post.
 

@@ -196,6 +196,7 @@ Works with any modern WordPress theme.
 ---
 
 ## Upgrade Notice
+- **3.2.8:** Fixes the position of the “Copied!” message: it now always shows on its own row under the buttons.
 - **3.2.7:** Themes can restyle the quote without !important, the plugin is smaller (no sourcemaps or empty editor stylesheet), and quotes added with 3.2.4 or 3.2.5 get the readable fallback the next time you update their post.
 - **3.2.6:** Same icons in the editor as on the page, no Font Awesome files (the plugin is about 1 MB smaller), quotes stay readable if the plugin is deactivated, and current X share links.
 - **3.2.4:** Quotes now render on the server: accessible buttons and real share links in every view (feeds, REST API, exports), inline SVG icons instead of the 385 KB Font Awesome download, and support for PHP 7.4+. Now requires WordPress 6.5 or later.
