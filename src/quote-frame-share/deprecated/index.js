@@ -10,6 +10,8 @@
  */
 import saveV1 from './v1-save';
 import v1Metadata from './v1-block.json';
+import saveV2 from './v2-save';
+import v2Metadata from './v2-block.json';
 
 /**
  * v1 values that match the v2 stylesheet defaults. These are not copied into
@@ -131,7 +133,27 @@ const v1 = {
 	attributes: v1Metadata.attributes,
 	supports: v1Metadata.supports,
 	save: saveV1,
-	migrate: ( attributes ) => migrateV1( attributes )[ 0 ],
+	migrate: ( attributes ) => {
+		const [ migrated ] = migrateV1( attributes );
+		// v1's wrapper <div> carried the block class; don't keep it as a
+		// custom class on the migrated block.
+		const className = ( migrated.className || '' )
+			.split( /\s+/ )
+			.filter(
+				( name ) => name && name !== 'wp-block-satya-quoteframeshare'
+			)
+			.join( ' ' );
+		return { ...migrated, className: className || undefined };
+	},
 };
 
-export default [ v1 ];
+// v2 (3.2.1 to 3.2.3): static markup with core block supports. Same
+// attributes as now; only the saved markup is dropped.
+const v2 = {
+	attributes: v2Metadata.attributes,
+	supports: v2Metadata.supports,
+	save: saveV2,
+};
+
+// Newest first.
+export default [ v2, v1 ];

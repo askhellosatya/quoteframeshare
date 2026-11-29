@@ -6,7 +6,7 @@ import {
 	ColorPalette,
 	Button,
 } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
 	RichText,
@@ -480,7 +480,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						<Button
 							className="qfs-copy"
 							type="button"
-							tabIndex={ -1 }
+							label={ __(
+								'Copy quote',
+								'quoteframeshare-blockquote-share-copy'
+							) }
 							style={ {
 								width: `${ btnSize }px`,
 								height: `${ btnSize }px`,
@@ -489,16 +492,24 @@ export default function Edit( { attributes, setAttributes } ) {
 							} }
 							onClick={ showCopied }
 						>
-							<i className={ `fa ${ copyIcon }` }></i>
+							<i
+								aria-hidden="true"
+								className={ `fa ${ copyIcon }` }
+							></i>
 						</Button>
 					) }
 					{ showFacebook && (
-						<a
+						<span
 							className="qfs-share qfs-facebook"
-							href="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							tabIndex={ -1 }
+							role="img"
+							aria-label={ sprintf(
+								/* translators: %s: social network name, such as Facebook. */
+								__(
+									'Share on %s',
+									'quoteframeshare-blockquote-share-copy'
+								),
+								'Facebook'
+							) }
 							style={ {
 								width: `${ btnSize }px`,
 								height: `${ btnSize }px`,
@@ -506,16 +517,24 @@ export default function Edit( { attributes, setAttributes } ) {
 								background: getSocialBg( 'facebook' ),
 							} }
 						>
-							<i className={ `fa-brands ${ facebookIcon }` }></i>
-						</a>
+							<i
+								aria-hidden="true"
+								className={ `fa-brands ${ facebookIcon }` }
+							></i>
+						</span>
 					) }
 					{ showWhatsapp && (
-						<a
+						<span
 							className="qfs-share qfs-whatsapp"
-							href="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							tabIndex={ -1 }
+							role="img"
+							aria-label={ sprintf(
+								/* translators: %s: social network name, such as Facebook. */
+								__(
+									'Share on %s',
+									'quoteframeshare-blockquote-share-copy'
+								),
+								'WhatsApp'
+							) }
 							style={ {
 								width: `${ btnSize }px`,
 								height: `${ btnSize }px`,
@@ -523,16 +542,24 @@ export default function Edit( { attributes, setAttributes } ) {
 								background: getSocialBg( 'whatsapp' ),
 							} }
 						>
-							<i className={ `fa-brands ${ whatsappIcon }` }></i>
-						</a>
+							<i
+								aria-hidden="true"
+								className={ `fa-brands ${ whatsappIcon }` }
+							></i>
+						</span>
 					) }
 					{ showTelegram && (
-						<a
+						<span
 							className="qfs-share qfs-telegram"
-							href="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							tabIndex={ -1 }
+							role="img"
+							aria-label={ sprintf(
+								/* translators: %s: social network name, such as Facebook. */
+								__(
+									'Share on %s',
+									'quoteframeshare-blockquote-share-copy'
+								),
+								'Telegram'
+							) }
 							style={ {
 								width: `${ btnSize }px`,
 								height: `${ btnSize }px`,
@@ -540,16 +567,24 @@ export default function Edit( { attributes, setAttributes } ) {
 								background: getSocialBg( 'telegram' ),
 							} }
 						>
-							<i className={ `fa-brands ${ telegramIcon }` }></i>
-						</a>
+							<i
+								aria-hidden="true"
+								className={ `fa-brands ${ telegramIcon }` }
+							></i>
+						</span>
 					) }
 					{ showX && (
-						<a
+						<span
 							className="qfs-share qfs-x"
-							href="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							tabIndex={ -1 }
+							role="img"
+							aria-label={ sprintf(
+								/* translators: %s: social network name, such as Facebook. */
+								__(
+									'Share on %s',
+									'quoteframeshare-blockquote-share-copy'
+								),
+								'X'
+							) }
 							style={ {
 								width: `${ btnSize }px`,
 								height: `${ btnSize }px`,
@@ -557,12 +592,15 @@ export default function Edit( { attributes, setAttributes } ) {
 								background: getSocialBg( 'x' ),
 							} }
 						>
-							<i className={ `fa-brands ${ xIcon }` }></i>
-						</a>
+							<i
+								aria-hidden="true"
+								className={ `fa-brands ${ xIcon }` }
+							></i>
+						</span>
 					) }
 				</div>
 				{ copied && (
-					<div className="qfs-copied-alert" role="status">
+					<div className="qfs-copied-alert is-visible" role="status">
 						{ __(
 							'Copied!',
 							'quoteframeshare-blockquote-share-copy'

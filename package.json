@@ -11,7 +11,7 @@
 	"main": "build/index.js",
 	"scripts": {
 		"build": "wp-scripts build --blocks-manifest --experimental-modules",
-		"postbuild": "node bin/asset-guard.js",
+		"postbuild": "node bin/asset-guard.js && node bin/icons.js",
 		"start": "wp-scripts start --blocks-manifest --experimental-modules",
 		"lint": "npm run lint:js && npm run lint:css",
 		"lint:js": "wp-scripts lint-js src assets/js",

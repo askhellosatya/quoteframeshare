@@ -8,8 +8,8 @@
  * Plugin URI: https://wordpress.org/plugins/quoteframeshare-blockquote-share-copy/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Requires at least: 5.8
- * Requires PHP: 8.3
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Text Domain: quoteframeshare-blockquote-share-copy
  */
 
@@ -27,19 +27,12 @@ if ( ! defined( 'QUOTEFRAMESHARE_VERSION' ) ) {
 
 
 /**
- * Register the front-end assets. They are enqueued only when a QuoteFrameShare
- * block is rendered (see quoteframeshare_render_block()), not on every page.
- * The editor gets its icons from the block's own editor stylesheet.
+ * Register the copy script. It is enqueued only when a block with a Copy
+ * button renders (see quoteframeshare_render_quote()), not on every page.
  *
  * @return void
  */
 function quoteframeshare_register_assets() {
-	wp_register_style(
-		'quoteframeshare-fontawesome',
-		plugins_url( 'assets/fontawesome/all.min.css', __FILE__ ),
-		array(),
-		'6.7.2'
-	);
 	wp_register_script(
 		'quoteframeshare-frontend',
 		plugins_url( 'assets/js/frontend.js', __FILE__ ),
@@ -90,31 +83,135 @@ function quoteframeshare_register_block() {
 add_action( 'init', 'quoteframeshare_register_block' );
 
 /**
- * Share URLs for one quote, as in assets/js/frontend.js.
+ * Render the block on the server, for every block registered from block.json.
+ *
+ * @param array  $args       Block type arguments.
+ * @param string $block_name Block name.
+ * @return array
+ */
+function quoteframeshare_block_type_args( $args, $block_name ) {
+	if ( 'satya/quoteframeshare' === $block_name ) {
+		$args['render_callback'] = 'quoteframeshare_render_quote';
+	}
+	return $args;
+}
+add_filter( 'register_block_type_args', 'quoteframeshare_block_type_args', 10, 2 );
+
+/**
+ * Plain text of a rich-text attribute, with the same curly quotes and dashes
+ * WordPress shows on the page (wptexturize), for copying and sharing.
+ *
+ * @param string $html Rich-text HTML.
+ * @return string
+ */
+function quoteframeshare_plain_text( $html ) {
+	$text = trim( wp_strip_all_tags( (string) $html ) );
+	return '' === $text ? '' : trim( html_entity_decode( wptexturize( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+}
+
+/**
+ * Share URLs for one quote.
  *
  * @param string $text Quote text with its citation.
  * @param string $url  URL of the page being shared.
- * @return array<string, string> Share URL by network class (qfs-facebook, ...).
+ * @return array<string, string> Share URL by network (facebook, whatsapp, telegram, x).
  */
 function quoteframeshare_share_urls( $text, $url ) {
+	$with_url = trim( $text . ' ' . $url );
 	return array(
-		'qfs-facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) . '&quote=' . rawurlencode( $text ),
-		'qfs-whatsapp' => 'https://wa.me/?text=' . rawurlencode( $text . ' ' . $url ),
-		'qfs-telegram' => 'https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $text ),
-		'qfs-x'        => 'https://twitter.com/intent/tweet?text=' . rawurlencode( $text . ' ' . $url ),
+		'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) . ( '' !== $text ? '&quote=' . rawurlencode( $text ) : '' ),
+		'whatsapp' => 'https://wa.me/?text=' . rawurlencode( $with_url ),
+		'telegram' => 'https://t.me/share/url?url=' . rawurlencode( $url ) . ( '' !== $text ? '&text=' . rawurlencode( $text ) : '' ),
+		'x'        => 'https://twitter.com/intent/tweet?text=' . rawurlencode( $with_url ),
 	);
 }
 
 /**
- * Whether the current tag has a class (WP_HTML_Tag_Processor::has_class() needs WordPress 6.4).
+ * Inline SVG for one of the icons the block offers (see includes/icons.php).
  *
- * @param WP_HTML_Tag_Processor $tags       Processor positioned on a tag.
- * @param string                $class_name Class to look for.
- * @return bool
+ * @param string $name     Icon class, such as fa-copy.
+ * @param string $fallback Icon to use when $name is unknown.
+ * @return string
  */
-function quoteframeshare_tag_has_class( $tags, $class_name ) {
-	$classes = $tags->get_attribute( 'class' );
-	return is_string( $classes ) && in_array( $class_name, preg_split( '/\s+/', trim( $classes ) ), true );
+function quoteframeshare_icon( $name, $fallback ) {
+	static $icons = null;
+	if ( null === $icons ) {
+		$icons = require __DIR__ . '/includes/icons.php';
+	}
+	$icon = isset( $icons[ $name ] ) ? $icons[ $name ] : $icons[ $fallback ];
+	return '<svg class="qfs-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="' . esc_attr( $icon[0] ) . '"><path fill="currentColor" d="' . esc_attr( $icon[1] ) . '"/></svg>';
+}
+
+/**
+ * Core block-support styles for a block saved by version 3.2.0.1 or earlier,
+ * which kept them in its own attributes. Mirrors migrateV1() in
+ * src/quote-frame-share/deprecated/index.js, so old blocks look the same on the
+ * page as they will once re-saved.
+ *
+ * @param array $attrs Attributes as stored in the post.
+ * @return array The core "style" attribute, or an empty array.
+ */
+function quoteframeshare_v1_style( $attrs ) {
+	$defaults = array(
+		'bgColor'         => '#e0e0e0',
+		'textColor'       => '#222',
+		'borderRadius'    => 32,
+		'padding'         => 32,
+		'margin'          => 24,
+		'quoteFontSize'   => 24,
+		'quoteFontFamily' => 'inherit',
+		'quoteFontWeight' => 'normal',
+	);
+	$get      = static function ( $key ) use ( $attrs ) {
+		return isset( $attrs[ $key ] ) ? $attrs[ $key ] : null;
+	};
+	$changed  = static function ( $key, $value ) use ( $defaults ) {
+		return null !== $value && ( ! isset( $defaults[ $key ] ) || $value !== $defaults[ $key ] );
+	};
+	$style    = array();
+
+	$text = $get( 'quoteColor' ) ? $get( 'quoteColor' ) : $get( 'textColor' );
+	if ( $changed( 'bgColor', $get( 'bgColor' ) ) ) {
+		$style['color']['background'] = (string) $get( 'bgColor' );
+	}
+	if ( $changed( 'textColor', $text ) ) {
+		$style['color']['text'] = (string) $text;
+	}
+	if ( $changed( 'borderRadius', $get( 'borderRadius' ) ) ) {
+		$style['border']['radius'] = (float) $get( 'borderRadius' ) . 'px';
+	}
+	if ( (float) $get( 'borderWidth' ) > 0 ) {
+		$style['border']['width'] = (float) $get( 'borderWidth' ) . 'px';
+		$style['border']['style'] = $get( 'borderStyle' ) ? (string) $get( 'borderStyle' ) : 'solid';
+		if ( $get( 'borderColor' ) ) {
+			$style['border']['color'] = (string) $get( 'borderColor' );
+		}
+	}
+	if ( $changed( 'padding', $get( 'padding' ) ) ) {
+		$pad                         = (float) $get( 'padding' ) . 'px';
+		$style['spacing']['padding'] = array(
+			'top'    => $pad,
+			'right'  => $pad,
+			'bottom' => $pad,
+			'left'   => $pad,
+		);
+	}
+	if ( $changed( 'margin', $get( 'margin' ) ) ) {
+		$style['spacing']['margin'] = array( 'bottom' => (float) $get( 'margin' ) . 'px' );
+	}
+	if ( false === $get( 'shadow' ) ) {
+		$style['shadow'] = 'none';
+	}
+	if ( $changed( 'quoteFontSize', $get( 'quoteFontSize' ) ) ) {
+		$style['typography']['fontSize'] = (float) $get( 'quoteFontSize' ) . 'px';
+	}
+	if ( $changed( 'quoteFontFamily', $get( 'quoteFontFamily' ) ) ) {
+		$style['typography']['fontFamily'] = (string) $get( 'quoteFontFamily' );
+	}
+	if ( $changed( 'quoteFontWeight', $get( 'quoteFontWeight' ) ) ) {
+		$style['typography']['fontWeight'] = (string) $get( 'quoteFontWeight' );
+	}
+	return $style;
 }
 
 /**
@@ -141,107 +238,169 @@ function quoteframeshare_responsive_vars( $responsive ) {
 		'right'  => 'flex-end',
 	);
 	$css     = '';
-	foreach ( array( 'desktop' => 'd', 'tablet' => 't', 'mobile' => 'm' ) as $device => $p ) {
+	foreach ( array(
+		'desktop' => 'd',
+		'tablet'  => 't',
+		'mobile'  => 'm',
+	) as $device => $p ) {
 		$values = isset( $responsive[ $device ] ) && is_array( $responsive[ $device ] ) ? $responsive[ $device ] : array();
 		if ( 'desktop' !== $device ) {
-			foreach ( $sizes as $key => list( $suffix, $min, $max ) ) {
+			foreach ( $sizes as $key => $size ) {
 				if ( isset( $values[ $key ] ) && is_numeric( $values[ $key ] ) ) {
 					$value = (float) $values[ $key ];
-					if ( $value >= $min && $value <= $max ) {
-						$css .= "--qfs-{$p}-{$suffix}:{$value}px;";
+					if ( $value >= $size[1] && $value <= $size[2] ) {
+						$css .= '--qfs-' . $p . '-' . $size[0] . ':' . $value . 'px;';
 					}
 				}
 			}
 		}
 		if ( isset( $values['textAlign'] ) && isset( $justify[ $values['textAlign'] ] ) ) {
-			$css .= "--qfs-{$p}-align:{$values['textAlign']};--qfs-{$p}-justify:{$justify[ $values['textAlign'] ]};";
+			$css .= '--qfs-' . $p . '-align:' . $values['textAlign'] . ';--qfs-' . $p . '-justify:' . $justify[ $values['textAlign'] ] . ';';
 		}
 	}
 	return $css;
 }
 
 /**
- * Finish a QuoteFrameShare block on the front end.
+ * Render a QuoteFrameShare block.
  *
- * Works on the saved markup of every block version, so existing posts are
- * fixed without being edited again:
- * - enqueues the icon font and the copy/share script, only on pages with the block;
- * - fills in real share links, so they work without JavaScript;
- * - puts the copy and share controls back in the keyboard tab order, gives
- *   each an accessible name, and hides the decorative icons from screen readers;
- * - adds the tablet and mobile overrides as CSS custom properties.
+ * Works the same in every view (the page, feeds, the REST API, admin-ajax
+ * renders), with keyboard-reachable buttons that have accessible names, real
+ * share links that need no JavaScript, and inline SVG icons.
  *
- * @param string $block_content Rendered block HTML.
- * @param array  $block         Parsed block.
+ * @param array    $attributes Block attributes, with defaults.
+ * @param string   $content    Saved markup (ignored: older versions saved some).
+ * @param WP_Block $block      Block instance.
  * @return string
  */
-function quoteframeshare_render_block( $block_content, $block ) {
-	if ( 'satya/quoteframeshare' !== $block['blockName'] || is_admin() ) {
-		return $block_content;
+function quoteframeshare_render_quote( $attributes, $content = '', $block = null ) {
+	unset( $content );
+	$a = wp_parse_args(
+		$attributes,
+		array(
+			'quote'              => '',
+			'citation'           => '',
+			'showCopy'           => true,
+			'showFacebook'       => true,
+			'showWhatsapp'       => true,
+			'showTelegram'       => true,
+			'showX'              => true,
+			'btnSize'            => 64,
+			'citationFontSize'   => 18,
+			'citationFontFamily' => 'inherit',
+			'citationFontWeight' => 'normal',
+			'citationColor'      => '#555',
+			'copyIcon'           => 'fa-copy',
+			'facebookIcon'       => 'fa-facebook-f',
+			'whatsappIcon'       => 'fa-whatsapp',
+			'telegramIcon'       => 'fa-telegram',
+			'xIcon'              => 'fa-x-twitter',
+			'maxWidth'           => 500,
+			'responsive'         => array(),
+		)
+	);
+
+	$quote_text = quoteframeshare_plain_text( $a['quote'] );
+	$cite_text  = quoteframeshare_plain_text( $a['citation'] );
+	if ( '' === $quote_text && '' === $cite_text ) {
+		return '';
 	}
 
-	wp_enqueue_style( 'quoteframeshare-fontawesome' );
-	wp_enqueue_script( 'quoteframeshare-frontend' );
-
-	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
-		return $block_content; // WordPress before 6.2: frontend.js still sets the links.
+	// Blocks saved by 3.2.0.1 or earlier keep their styles in old attributes.
+	if ( $block instanceof WP_Block && class_exists( 'WP_Block_Supports' ) && is_array( WP_Block_Supports::$block_to_render ) ) {
+		$raw = isset( $block->parsed_block['attrs'] ) ? (array) $block->parsed_block['attrs'] : array();
+		// v1 stored hex values in textColor and borderColor, which core reads
+		// as preset slugs (has-…-color classes). Core slugs never start with "#".
+		foreach ( array( 'textColor', 'borderColor' ) as $key ) {
+			if ( isset( $raw[ $key ] ) && is_string( $raw[ $key ] ) && preg_match( '/^(#|rgb|hsl)/i', $raw[ $key ] ) ) {
+				unset( WP_Block_Supports::$block_to_render['attrs'][ $key ] );
+			}
+		}
+		$legacy = quoteframeshare_v1_style( $raw );
+		if ( $legacy ) {
+			$current = isset( WP_Block_Supports::$block_to_render['attrs']['style'] ) ? (array) WP_Block_Supports::$block_to_render['attrs']['style'] : array();
+			WP_Block_Supports::$block_to_render['attrs']['style'] = array_replace_recursive( $legacy, $current );
+		}
 	}
 
-	$attrs    = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
-	$quote    = isset( $attrs['quote'] ) ? trim( wp_strip_all_tags( (string) $attrs['quote'] ) ) : '';
-	$citation = isset( $attrs['citation'] ) ? trim( wp_strip_all_tags( (string) $attrs['citation'] ) ) : '';
-	$text     = '"' . html_entity_decode( $quote, ENT_QUOTES, 'UTF-8' ) . '"';
-	if ( '' !== $citation ) {
-		$text .= ' — ' . html_entity_decode( $citation, ENT_QUOTES, 'UTF-8' );
+	$style = '';
+	if ( (float) $a['maxWidth'] > 0 ) {
+		$style .= 'max-width:' . (float) $a['maxWidth'] . 'px;';
+	}
+	$style  .= quoteframeshare_responsive_vars( $a['responsive'] );
+	$wrapper = get_block_wrapper_attributes(
+		array(
+			'class' => 'qfs-blockquote',
+			'style' => $style,
+		)
+	);
+
+	$html = '<blockquote ' . $wrapper . '>';
+	if ( '' !== trim( wp_strip_all_tags( (string) $a['quote'] ) ) ) {
+		$html .= '<p>' . wp_kses_post( $a['quote'] ) . '</p>';
+	}
+	if ( '' !== $cite_text ) {
+		$cite_style = 'font-size:' . (float) $a['citationFontSize'] . 'px;';
+		if ( 'inherit' !== $a['citationFontFamily'] ) {
+			$cite_style .= 'font-family:' . $a['citationFontFamily'] . ';';
+		}
+		if ( 'normal' !== $a['citationFontWeight'] ) {
+			$cite_style .= 'font-weight:' . $a['citationFontWeight'] . ';';
+		}
+		if ( $a['citationColor'] ) {
+			$cite_style .= 'color:' . $a['citationColor'] . ';';
+		}
+		$html .= '<cite style="' . esc_attr( safecss_filter_attr( $cite_style ) ) . '">' . wp_kses_post( $a['citation'] ) . '</cite>';
+	}
+
+	$size     = (float) $a['btnSize'] > 0 ? (float) $a['btnSize'] : 64;
+	$btn_size = 'width:' . $size . 'px;height:' . $size . 'px;';
+	$buttons  = '';
+
+	if ( $a['showCopy'] ) {
+		wp_enqueue_script( 'quoteframeshare-frontend' );
+		$buttons .= sprintf(
+			'<button type="button" class="qfs-copy" style="%1$s" aria-label="%2$s" data-copied="%3$s" data-copy-failed="%4$s">%5$s</button>',
+			esc_attr( $btn_size ),
+			esc_attr__( 'Copy quote', 'quoteframeshare-blockquote-share-copy' ),
+			esc_attr__( 'Copied!', 'quoteframeshare-blockquote-share-copy' ),
+			esc_attr__( 'Could not copy. Select the quote and copy it instead.', 'quoteframeshare-blockquote-share-copy' ),
+			quoteframeshare_icon( $a['copyIcon'], 'fa-copy' )
+		);
+	}
+
+	$text = '' !== $quote_text ? '“' . $quote_text . '”' : '';
+	if ( '' !== $cite_text ) {
+		$text .= ( '' !== $text ? ' ' : '' ) . '— ' . $cite_text;
 	}
 	$url  = (string) get_permalink(); // The post being shown, also inside archive loops.
 	$url  = '' !== $url ? $url : home_url( '/' );
 	$urls = quoteframeshare_share_urls( $text, $url );
 
-	/* translators: %s: social network name, such as Facebook. */
-	$share_label = __( 'Share on %s (opens in a new tab)', 'quoteframeshare-blockquote-share-copy' );
-	$networks    = array(
-		'qfs-facebook' => 'Facebook',
-		'qfs-whatsapp' => 'WhatsApp',
-		'qfs-telegram' => 'Telegram',
-		'qfs-x'        => 'X',
+	$networks = array(
+		'facebook' => array( 'showFacebook', 'Facebook', 'facebookIcon', 'fa-facebook-f' ),
+		'whatsapp' => array( 'showWhatsapp', 'WhatsApp', 'whatsappIcon', 'fa-whatsapp' ),
+		'telegram' => array( 'showTelegram', 'Telegram', 'telegramIcon', 'fa-telegram' ),
+		'x'        => array( 'showX', 'X', 'xIcon', 'fa-x-twitter' ),
 	);
-
-	$tags = new WP_HTML_Tag_Processor( $block_content );
-
-	// The block's root element carries the tablet and mobile overrides.
-	$vars = quoteframeshare_responsive_vars( isset( $attrs['responsive'] ) ? $attrs['responsive'] : null );
-	if ( '' !== $vars && $tags->next_tag() ) {
-		$style = (string) $tags->get_attribute( 'style' );
-		$style = '' === $style ? $vars : rtrim( $style, '; ' ) . ';' . $vars;
-		$tags->set_attribute( 'style', $style );
-	}
-
-	while ( $tags->next_tag() ) {
-		$tag = $tags->get_tag();
-		if ( 'I' === $tag ) {
-			$tags->set_attribute( 'aria-hidden', 'true' );
+	foreach ( $networks as $network => $info ) {
+		if ( ! $a[ $info[0] ] ) {
 			continue;
 		}
-		if ( 'BUTTON' === $tag && quoteframeshare_tag_has_class( $tags, 'qfs-copy' ) ) {
-			$tags->remove_attribute( 'tabindex' );
-			$tags->set_attribute( 'aria-label', __( 'Copy quote', 'quoteframeshare-blockquote-share-copy' ) );
-			$tags->set_attribute( 'data-copied', __( 'Copied!', 'quoteframeshare-blockquote-share-copy' ) );
-			$tags->set_attribute( 'data-copy-failed', __( 'Could not copy. Select the quote and copy it instead.', 'quoteframeshare-blockquote-share-copy' ) );
-			continue;
-		}
-		if ( 'A' === $tag ) {
-			foreach ( $networks as $class => $name ) {
-				if ( quoteframeshare_tag_has_class( $tags, $class ) ) {
-					$tags->remove_attribute( 'tabindex' );
-					$tags->set_attribute( 'href', esc_url_raw( $urls[ $class ] ) );
-					$tags->set_attribute( 'aria-label', sprintf( $share_label, $name ) );
-					break;
-				}
-			}
-		}
+		$buttons .= sprintf(
+			'<a class="qfs-share qfs-%1$s" href="%2$s" target="_blank" rel="noopener noreferrer" style="%3$s" aria-label="%4$s">%5$s</a>',
+			esc_attr( $network ),
+			esc_url( $urls[ $network ] ),
+			esc_attr( $btn_size ),
+			/* translators: %s: social network name, such as Facebook. */
+			esc_attr( sprintf( __( 'Share on %s (opens in a new tab)', 'quoteframeshare-blockquote-share-copy' ), $info[1] ) ),
+			quoteframeshare_icon( $a[ $info[2] ], $info[3] )
+		);
 	}
 
-	return $tags->get_updated_html();
+	if ( '' !== $buttons ) {
+		$html .= '<div class="qfs-actions">' . $buttons . '</div>';
+	}
+
+	return $html . '</blockquote>';
 }
-add_filter( 'render_block', 'quoteframeshare_render_block', 10, 2 );

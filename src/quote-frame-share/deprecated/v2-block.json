@@ -1,0 +1,118 @@
+{
+	"attributes": {
+		"quote": {
+			"type": "string",
+			"default": ""
+		},
+		"citation": {
+			"type": "string",
+			"default": ""
+		},
+		"showFacebook": {
+			"type": "boolean",
+			"default": true
+		},
+		"showWhatsapp": {
+			"type": "boolean",
+			"default": true
+		},
+		"showTelegram": {
+			"type": "boolean",
+			"default": true
+		},
+		"showX": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCopy": {
+			"type": "boolean",
+			"default": true
+		},
+		"btnSize": {
+			"type": "number",
+			"default": 64
+		},
+		"citationFontSize": {
+			"type": "number",
+			"default": 18
+		},
+		"citationFontFamily": {
+			"type": "string",
+			"default": "inherit"
+		},
+		"citationFontWeight": {
+			"type": "string",
+			"default": "normal"
+		},
+		"citationColor": {
+			"type": "string",
+			"default": "#555"
+		},
+		"facebookIcon": {
+			"type": "string",
+			"default": "fa-facebook-f"
+		},
+		"whatsappIcon": {
+			"type": "string",
+			"default": "fa-whatsapp"
+		},
+		"telegramIcon": {
+			"type": "string",
+			"default": "fa-telegram"
+		},
+		"xIcon": {
+			"type": "string",
+			"default": "fa-x-twitter"
+		},
+		"copyIcon": {
+			"type": "string",
+			"default": "fa-copy"
+		},
+		"maxWidth": {
+			"type": "number",
+			"default": 500
+		},
+		"responsive": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": true,
+			"link": false
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		},
+		"spacing": {
+			"padding": true,
+			"margin": true,
+			"__experimentalDefaultControls": {
+				"padding": true
+			}
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__experimentalDefaultControls": {
+				"radius": true
+			}
+		},
+		"shadow": true
+	}
+}
