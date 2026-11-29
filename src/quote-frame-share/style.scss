@@ -86,8 +86,7 @@
                 box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1e3a8a;
             }
 
-            // Icons drawn by the server as inline SVG (the editor uses the
-            // Font Awesome font instead).
+            // The icons: inline SVG, the same in the editor and on the page.
             .qfs-icon {
                 display: block;
                 width: 50%;
@@ -95,66 +94,28 @@
                 color: #fff;
                 fill: currentColor;
             }
-
-            i {
-                font-size: 2.2em;
-                color: #fff;
-                line-height: 1;
-                display: block;
-                margin: 0;
-                padding: 0;
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-                font-weight: 400;
-                text-align: center;
-            }
-
-            i.fab,
-            i.fa-brands,
-            i.fa-facebook,
-            i.fa-whatsapp,
-            i.fa-telegram,
-            i.fa-twitter {
-                font-family: "Font Awesome 6 Brands" !important;
-                font-weight: 400 !important;
-            }
         }
 
-        .qfs-x {
-            background: var(--qfs-x-bg, #000) !important;
-
-            i {
-                font-family: "Font Awesome 6 Brands" !important;
-                font-weight: 400 !important;
-            }
-        }
-
+        // Brand colors. Themes can restyle the buttons with these custom
+        // properties, or with any ordinary CSS rule (no !important here).
         .qfs-copy {
-
-            i.fa,
-            i.fas,
-            i.fa-solid {
-                font-family: "Font Awesome 6 Free" !important;
-                font-weight: 900 !important;
-            }
-        }
-
-        // Themes can set --qfs-copy-bg, --qfs-facebook-bg, --qfs-whatsapp-bg,
-        // --qfs-telegram-bg and --qfs-x-bg to restyle the buttons.
-        .qfs-copy {
-            background: var(--qfs-copy-bg, #222) !important;
+            background: var(--qfs-copy-bg, #222);
         }
 
         .qfs-facebook {
-            background: var(--qfs-facebook-bg, #1877F2) !important;
+            background: var(--qfs-facebook-bg, #1877f2);
         }
 
         .qfs-whatsapp {
-            background: var(--qfs-whatsapp-bg, #25D366) !important;
+            background: var(--qfs-whatsapp-bg, #25d366);
         }
 
         .qfs-telegram {
-            background: var(--qfs-telegram-bg, #0088cc) !important;
+            background: var(--qfs-telegram-bg, #0088cc);
+        }
+
+        .qfs-x {
+            background: var(--qfs-x-bg, #000);
         }
     }
 
@@ -249,10 +210,6 @@
         border-radius: 6px;
     }
 
-    .qfs-share i,
-    .qfs-copy i {
-        font-size: 1.6em;
-    }
 }
 
 // Per-device overrides from the block's Responsive panel. The values arrive as

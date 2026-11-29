@@ -1,10 +1,12 @@
 /**
- * Writes includes/icons.php: the SVG of every icon the block offers, taken from
- * the @fortawesome/fontawesome-free package, so the front end can draw them
- * inline instead of loading the whole Font Awesome font and stylesheet.
+ * Writes the SVG of every icon the block offers, taken from the
+ * @fortawesome/fontawesome-free package, for both renderers:
+ * - includes/icons.php for the page (quoteframeshare_icon() in PHP);
+ * - src/quote-frame-share/icons.json for the editor preview.
+ * Neither loads the Font Awesome font or stylesheet.
  *
- * Runs after `npm run build` (the "postbuild" script). Add an entry below when
- * the editor offers a new icon.
+ * Runs before `npm run build` and `npm run start` (prebuild/prestart). Add an
+ * entry below when the editor offers a new icon.
  */
 const fs = require( 'fs' );
 const path = require( 'path' );
@@ -31,12 +33,18 @@ const pkg = path.dirname(
 );
 const { version } = require( path.join( pkg, 'package.json' ) );
 
-const rows = Object.entries( ICONS ).map( ( [ name, file ] ) => {
+const icons = {};
+Object.entries( ICONS ).forEach( ( [ name, file ] ) => {
 	const svg = fs.readFileSync( path.join( pkg, 'svgs', `${ file }.svg` ), 'utf8' );
-	const viewBox = svg.match( /viewBox="([^"]+)"/ )[ 1 ];
-	const d = svg.match( /<path[^>]* d="([^"]+)"/ )[ 1 ];
-	return `\t'${ name }' => array( '${ viewBox }', '${ d }' ),`;
+	icons[ name ] = [
+		svg.match( /viewBox="([^"]+)"/ )[ 1 ],
+		svg.match( /<path[^>]* d="([^"]+)"/ )[ 1 ],
+	];
 } );
+const rows = Object.entries( icons ).map(
+	( [ name, [ viewBox, d ] ] ) =>
+		`\t'${ name }' => array( '${ viewBox }', '${ d }' ),`
+);
 
 const php = `<?php
 /**
@@ -55,3 +63,7 @@ ${ rows.join( '\n' ) }
 
 fs.mkdirSync( path.join( __dirname, '..', 'includes' ), { recursive: true } );
 fs.writeFileSync( path.join( __dirname, '..', 'includes', 'icons.php' ), php );
+fs.writeFileSync(
+	path.join( __dirname, '..', 'src', 'quote-frame-share', 'icons.json' ),
+	JSON.stringify( { version, icons }, null, '\t' ) + '\n'
+);

@@ -155,5 +155,14 @@ const v2 = {
 	save: saveV2,
 };
 
-// Newest first.
-export default [ v2, v1 ];
+// v3 (3.2.4 to 3.2.5): server-rendered with nothing saved. Now a static
+// fallback is saved too, so the quote stays readable without the plugin.
+const v3 = {
+	attributes: v2Metadata.attributes,
+	supports: v2Metadata.supports,
+	save: () => null,
+};
+
+// The editor uses the first deprecation that matches. v3's empty save matches
+// any content, so it must come last, after the versions that saved markup.
+export default [ v2, v1, v3 ];
