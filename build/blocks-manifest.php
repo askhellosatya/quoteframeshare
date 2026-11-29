@@ -136,7 +136,6 @@ return array(
 		),
 		'textdomain' => 'quoteframeshare-blockquote-share-copy',
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
 	)
 );

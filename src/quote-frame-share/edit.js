@@ -16,8 +16,6 @@ import QfsActions from './actions';
 import { responsiveVars } from './utils/responsive';
 import ResponsivePanel from './responsive-panel';
 
-import './editor.scss';
-
 /**
  * Colors, typography, spacing, border and shadow for the quote use core block
  * supports, so their controls appear in the block's Styles tab and work with
@@ -470,7 +468,8 @@ export default function Edit( { attributes, setAttributes } ) {
 						'quoteframeshare-blockquote-share-copy'
 					) }
 					style={ {
-						fontSize: `${ citationFontSize }px`,
+						// A custom property, as on the page (see style.scss).
+						'--qfs-cite': `${ citationFontSize }px`,
 						fontFamily: citationFontFamily,
 						fontWeight: citationFontWeight,
 						color: citationColor,

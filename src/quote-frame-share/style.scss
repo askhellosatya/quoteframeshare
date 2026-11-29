@@ -46,10 +46,13 @@
         background: #fff;
     }
 
+    // The citation size is set as --qfs-cite on the <cite> (by the render and
+    // the editor), so the Responsive panel can override it without !important.
     cite {
         display: block;
         margin-top: 1.5em;
         font-style: normal;
+        font-size: var(--qfs-cite);
     }
 
     .qfs-actions {
@@ -64,8 +67,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 48px;
-            height: 48px;
+            // The button size is set as --qfs-btn on each button (by the
+            // render and the editor), so the Responsive panel can override it
+            // without !important.
+            width: var(--qfs-btn, 48px);
+            height: var(--qfs-btn, 48px);
             border-radius: 8px;
             margin: 0 4px;
             background: var(--qfs-copy-bg, #222);
@@ -214,23 +220,35 @@
 
 // Per-device overrides from the block's Responsive panel. The values arrive as
 // CSS custom properties on the block (set by the editor and, on the front end,
-// by quoteframeshare_render_block()); each rule applies only when its property
-// is set. !important is needed to beat the inline desktop styles.
-@mixin qfs-device-overrides($d) {
+// by quoteframeshare_render_quote()); each rule applies only when its property
+// is set. Desktop only has an alignment override; desktop sizes are the block's
+// own settings.
+
+// The quote font size, padding and border radius come from core block
+// supports, which WordPress writes as inline styles on the <blockquote>.
+// Only an !important rule can override an inline style, so those three
+// tablet/mobile rules keep it. Everything else here wins on specificity
+// alone: the citation and button sizes are custom properties (--qfs-cite,
+// --qfs-btn), not inline declarations.
+@mixin qfs-alignment-override($d) {
     &[style*="--qfs-#{$d}-align"] {
-        text-align: var(--qfs-#{$d}-align) !important;
+        text-align: var(--qfs-#{$d}-align);
 
         .qfs-actions {
-            justify-content: var(--qfs-#{$d}-justify) !important;
+            justify-content: var(--qfs-#{$d}-justify);
         }
     }
+}
+
+@mixin qfs-device-overrides($d) {
+    @include qfs-alignment-override($d);
 
     &[style*="--qfs-#{$d}-quote"] {
         font-size: var(--qfs-#{$d}-quote) !important;
     }
 
     &[style*="--qfs-#{$d}-cite"] cite {
-        font-size: var(--qfs-#{$d}-cite) !important;
+        font-size: var(--qfs-#{$d}-cite);
     }
 
     &[style*="--qfs-#{$d}-pad"] {
@@ -241,17 +259,17 @@
         border-radius: var(--qfs-#{$d}-radius) !important;
     }
 
-    &[style*="--qfs-#{$d}-btn"] {
+    &[style*="--qfs-#{$d}-btn"] .qfs-actions {
         .qfs-share,
         .qfs-copy {
-            width: var(--qfs-#{$d}-btn) !important;
-            height: var(--qfs-#{$d}-btn) !important;
+            width: var(--qfs-#{$d}-btn);
+            height: var(--qfs-#{$d}-btn);
         }
     }
 }
 
 .wp-block-satya-quoteframeshare {
-    @include qfs-device-overrides(d);
+    @include qfs-alignment-override(d);
 }
 
 // Tablet: the editor's Tablet preview is 780px wide.
