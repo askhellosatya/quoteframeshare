@@ -1,91 +1,95 @@
-# QuoteFrameShare – Beautiful Blockquotes with Citation, Copy & Social Share  
+# QuoteFrameShare – Beautiful Blockquotes with Citation, Copy & Social Share
 [![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=for-the-badge)](https://paypal.me/hellosatya) [![Playground Demo Link](https://img.shields.io/badge/Live%20Preview-3858e9?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0ibm9uZSI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTEuOSAzNi40MjVjLTIuMTgxIDMuMDA3LTMuMzMyIDYuNzAzLTMuNTE3IDEwLjc2NWEyNi40MyAyNi40MyAwIDAgMC0uMDE0IDEuOTk4Yy4yNzYgOS4xMzggNS4xMzQgMTkuNzggMTMuODk4IDI4LjU0NEMzNS42NzggOTEuMTQ0IDUzLjQ5MiA5NS40MSA2My41NzUgODguMWMtNC4yNDEtMS04LjUzMi0yLjU1OC0xMi43NTctNC42MzVhMjMuMDE5IDIzLjAxOSAwIDAgMS0zLjUwMi0uNDRjLTIuMTM5LS40MjctNC40LTEuMTYxLTYuNzAzLTIuMjA2LTQuMjEzLTEuOTEtOC41NjgtNC44NTctMTIuNTcyLTguODYxLTQuMDA0LTQuMDA0LTYuOTUtOC4zNTgtOC44Ni0xMi41Ny0xLjA0NS0yLjMwNC0xLjc4LTQuNTY2LTIuMjA3LTYuNzA0YTIzLjAwNiAyMy4wMDYgMCAwIDEtLjQzOS0zLjUwMWMtMi4wNzgtNC4yMjYtMy42MzYtOC41MTctNC42MzYtMTIuNzU4Wm0tOC40MDEgMjUuNDNjLjMwNS0uMzA1LjYyNS0uNTkuOTYtLjg1NGE1MC4zNzIgNTAuMzcyIDAgMCAwIDMuODY4IDguNTI2Yy0uMjE0Ljk0My0uMjYgMi4yMzUuMDg3IDMuOTY2LjY4OCAzLjQzNyAyLjgzMSA3LjY1NyA2LjYzNCAxMS40NiAzLjgwMiAzLjgwMiA4LjAyMiA1Ljk0NSAxMS40NTkgNi42MzMgMS43MzIuMzQ2IDMuMDI0LjMwMSAzLjk2Ny4wODdBNTAuMzc1IDUwLjM3NSAwIDAgMCAzOSA5NS41NDFjLS4yNjQuMzM0LS41NS42NTUtLjg1NS45Ni02LjM3OCA2LjM3OC0xOS4zMDQgMy43OTMtMjguODcyLTUuNzc0Qy0uMjk0IDgxLjE1OS0yLjg3OSA2OC4yMzMgMy41IDYxLjg1NVptMzEuNzYgMi44ODZDNTQuMzkyIDgzLjg3NSA4MC4yNDUgODkuMDQ2IDkzLjAwMSA3Ni4yOWM0LjYxMy00LjYxMyA2Ljg4MS0xMC45MzcgNi45OTQtMTguMDM3LjE5OC0xMi41MzYtNi4zMjctMjcuNDktMTguNTQzLTM5LjcwNkM2Mi4zMi0uNTg4IDM2LjQ2Ni01Ljc2IDIzLjcxIDYuOTk3Yy00LjYxOCA0LjYyLTYuODg3IDEwLjk1NC02Ljk5NCAxOC4wNjYtLjE4NyAxMi41MyA2LjMzNiAyNy40NzEgMTguNTQzIDM5LjY3OFptMjYuOTQ2IDMuMzk1Yy4zNTYgMS43NzcuNDkyIDMuMzg0LjQ1IDQuODI3LTcuMTg1LTIuNTAxLTE0LjgtNy4xNzQtMjEuNjIyLTEzLjk5Ni02LjgyMi02LjgyMi0xMS40OTUtMTQuNDM3LTEzLjk5Ni0yMS42MjMgMS40NDItLjA0IDMuMDUuMDk1IDQuODI2LjQ1IDYuMDUgMS4yMSAxMy4wODEgNC44NzMgMTkuMjc2IDExLjA2NyA2LjE5NCA2LjE5NSA5Ljg1NyAxMy4yMjYgMTEuMDY2IDE5LjI3NVpNMjkuNDg0IDEyLjc3MmMtMy40NTggMy40NTgtNS4zMDIgOS4wOC00LjM3MyAxNi41MjEgOS43ODEtLjk1IDIxLjk3MyAzLjk2NSAzMS44MDIgMTMuNzk0IDkuODI4IDkuODI4IDE0Ljc0NSAyMi4wMiAxMy43OTQgMzEuODAxIDcuNDQuOTMgMTMuMDYzLS45MTUgMTYuNTItNC4zNzIgMy44NDgtMy44NDcgNS42OTgtMTAuMzc2IDMuOTUyLTE5LjEwNC0xLjczMi04LjY2Mi02LjkxNC0xOC41MDUtMTUuNS0yNy4wOTEtOC41ODYtOC41ODYtMTguNDMtMTMuNzY4LTI3LjA5MS0xNS41LTguNzI5LTEuNzQ2LTE1LjI1Ny4xMDQtMTkuMTA0IDMuOTUxWiIgY2xpcC1ydWxlPSJldmVub2RkIi8%2BPC9zdmc%2B&logoSize=auto)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/quoteframeshare/main/.wordpress-org/blueprints/blueprint.json)
 
-**Tags:** blockquote, social share, gutenberg, copy to clipboard, quotes  
+**Tags:** blockquote, social share, copy to clipboard, quotes  
 **Requires at least:** 6.5  
-**Tested up to:** 7.2
-
+**Tested up to:** 7.2  
 **Stable tag:** 3.2.8  
 **Requires PHP:** 7.4  
 **License:** GPLv2 or later  
-**License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
 ### Add stylish quotes with citation, copy, and social share. Lightweight, privacy-friendly block plugin that works with all WordPress themes.
 
----
+![QuoteFrameShare demo: styling a quote in the block editor, previewing it on tablet and phone, copying it, and moving through the share buttons with the keyboard](.github/assets/demo.gif)
 
-## QuoteFrameShare – Create, Customize & Share Beautiful Blockquotes in WordPress
-
-**QuoteFrameShare** is a modern WordPress quote plugin and Gutenberg block that lets you add elegant blockquotes with optional citations, copy-to-clipboard, and social share buttons.
-Designed for content creators, poets, authors, and storytellers, it’s perfect for showcasing quotes, testimonials, verses, or bite-sized wisdom.
-Lightweight, privacy-first, and compatible with any theme — this block plugin delivers fast performance without bloat or tracking. Whether you're sharing words that inspire or insights that convert, QuoteFrameShare helps you do it beautifully.
-
-![QuoteFrameShare demo: styling the quote block for desktop, tablet and mobile in the editor, copying a quote, and moving through the share buttons with the keyboard](.github/assets/demo.gif)
+**[Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/quoteframeshare/main/.wordpress-org/blueprints/blueprint.json)** (WordPress Playground, no setup) · **[Get it on WordPress.org](https://wordpress.org/plugins/quoteframeshare-blockquote-share-copy/)**
 
 ---
 
-## Key Benefits
+## Why QuoteFrameShare
 
-- **Fast & Easy:** Add stylish, responsive blockquotes in seconds.
-- **Increase Engagement:** Let visitors copy or share quotes via Facebook, WhatsApp, Telegram, and X (Twitter).
-- **Fully Customizable:** Adjust fonts, colors, borders, and more to match your site.
-- **Private by Design:** 100% open source, no tracking, no upsells, no external assets.
-- **SEO & Accessibility:** Clean markup, accessible controls, and mobile ready.
+**QuoteFrameShare** adds a block for elegant blockquotes with an optional citation, a Copy button and share buttons for Facebook, WhatsApp, Telegram and X. It's made for writers, poets and storytellers who want quotes, testimonials or verses to stand out and travel.
+
+- **Built the WordPress way:** styled with the block editor's own color, typography, spacing, border and shadow controls, so your theme's presets and `theme.json` apply.
+- **Looks right on every screen:** separate quote and citation sizes, padding, button size, corner radius and alignment for tablets and phones.
+- **Accessible:** every button works with a keyboard and has a screen-reader label, "Copied!" is announced, and share links work without JavaScript.
+- **Light and private:** about 9 KB on pages with a quote and nothing on other pages, inline SVG icons, no external requests, no tracking.
+- **Safe to deactivate:** quotes stay readable as plain blockquotes if the plugin is ever turned off.
 
 ---
 
 ## Features
 
-- **Gutenberg Block:** Place blockquotes anywhere in posts/pages.
-- **Design Controls:** Customize background, text, border, shadow, padding, margin, and width.
-- **Separate Typography:** Control fonts for quote and citation independently.
-- **Citation Field:** Attribute quotes easily.
-- **Copy to Clipboard:** With instant “Copied!” feedback.
-- **Social Share Buttons:** Toggle Facebook, WhatsApp, Telegram, and X (Twitter) per block.
-- **Font Awesome Icons:** Choose your icon; always in official brand colors.
-- **Responsive Controls:** Set font sizes, padding, button size, corner radius and alignment separately for desktop, tablet and mobile.
-- **Accessible:** Copy and share buttons work with a keyboard and screen readers, and share links work without JavaScript.
-- **Mobile Friendly:** Touch-optimized, inline icons, fully responsive.
-- **Multilingual:** Compatible with any language or script.
-- **Bundled Assets:** No external requests—for privacy and speed.
+- **Quote block** with an optional citation, anywhere in posts and pages.
+- **Style controls** in the block's Styles tab: text and background color, typography (theme font sizes and fluid type), padding, margin, border, corner radius and shadow.
+- **Citation panel:** its own font size, family, weight and color.
+- **Width panel:** the block's maximum width.
+- **Responsive panel:** Desktop, Tablet (up to 1024px) and Mobile (up to 600px) tabs; picking one switches the editor preview to that device.
+- **Copy to clipboard** with a "Copied!" message, and a fallback for pages or browsers without the Clipboard API.
+- **Share buttons** for Facebook, WhatsApp, Telegram and X, each on or off per block, with a choice of icon and button size.
+- **Any language or script**, translation-ready.
+- **Themable:** restyle the buttons with `--qfs-copy-bg`, `--qfs-facebook-bg`, `--qfs-whatsapp-bg`, `--qfs-telegram-bg` and `--qfs-x-bg`.
 
 ---
 
-## Quick Start
+## Quick start
 
-1. **Add the Block:** Insert QuoteFrameShare in the editor.
-2. **Write Your Quote:** Enter your quote and (optionally) a citation.
-3. **Customize:** Social icons in the Settings tab; colors, typography, spacing, border, shadow and the Responsive panel in the Styles tab.
-4. **Share or Copy:** Visitors copy or share your quote with one click.
+1. Add the **Quote Frame Share** block in the editor.
+2. Type the quote and, if you like, the citation.
+3. **Settings tab:** choose which buttons to show, their icons and size.
+4. **Styles tab:** colors, typography, spacing, border and shadow, plus the Citation, Width and Responsive panels.
+5. Publish. Visitors can copy the quote or share it with one click.
 
 ---
 
-## Documentation
+## Screenshots
 
-### Block Settings
+**1. A beautifully styled quote block.**
 
-- **Settings tab (Socials):**  
-  Show or hide the copy button and each share button, pick each Font Awesome icon, and set the button size.
-- **Styles tab:**  
-  Background and text color, typography (including your theme's font sizes and fluid typography), padding, margin, border and shadow, using the standard WordPress controls. Themes can set defaults in `theme.json`.
-- **Citation and Width panels:**  
-  Citation font size, family, weight and color, and the block's maximum width.
-- **Responsive panel:**  
-  Desktop, Tablet (up to 1024px) and Mobile (up to 600px) tabs. Tablet and Mobile override the quote and citation font size, padding, button size and corner radius; every device can set the alignment. Picking a tab switches the editor preview to that device.
+![A styled quote block in the editor](.wordpress-org/screenshot-1.png)
 
-### Social Sharing
+**2. The block editor's standard controls: text and background color, font size and line height.**
 
-The share links are written into the page, so they work even without JavaScript, and each button has a screen-reader label.
+![Styles tab with Typography and Background](.wordpress-org/screenshot-2.png)
 
-- **Facebook:** Shares the URL (Facebook builds the post from the page's title, description and image).
-- **WhatsApp:** Shares quote + URL (mobile optimized).
-- **Telegram:** Shares quote + URL.
-- **X:** Shares quote + URL.
+**3. Padding, margin, border, corner radius and shadow in the Dimensions and Borders panels.**
 
-### Copy to Clipboard
+![Dimensions and Borders panels with a shadow](.wordpress-org/screenshot-3.png)
 
-- Copies quote and citation (if present), with a fallback for browsers or pages without the Clipboard API.
-- Shows a “Copied!” message (announced to screen readers), or a message if copying failed.
+**4. Which copy and share buttons show, and their size.**
+
+![Socials settings](.wordpress-org/screenshot-4.png)
+
+**5. The citation's own font size, family, weight and color, and the block's maximum width.**
+
+![Citation and Width panels](.wordpress-org/screenshot-5.png)
+
+**6. The Responsive panel, with the editor previewing a phone.**
+
+![Responsive panel on the Mobile tab](.wordpress-org/screenshot-6.png)
+
+**7. On the page: desktop and phone.**
+
+![The published quotes on desktop and on a phone](.wordpress-org/screenshot-7.png)
+
+---
+
+## How sharing and copying work
+
+- **Copy** copies the quote and the citation as shown on the page, curly quotes included.
+- **WhatsApp, Telegram and X** share the quote, the citation and the page link.
+- **Facebook** shares the page link; Facebook builds the post from the page's own title, description and image and ignores any text a share button sends.
+- The links are written into the page by the server, so they work in feeds, through the REST API and without JavaScript.
 
 ---
 
@@ -98,7 +102,7 @@ Yes. The block uses the standard WordPress style controls in the block's Styles 
 Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mobile tabs you can set a smaller quote and citation font size, padding, button size and corner radius, and the alignment for each screen size. Picking a tab also switches the editor preview to that device.
 
 **Can I disable certain social icons?**  
-Absolutely. Toggle each icon in block settings.
+Absolutely. Toggle each icon in the block's settings.
 
 **Why does Facebook share only the link, not the quote?**  
 Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
@@ -107,105 +111,13 @@ Facebook ignores any text a share button sends and builds the post from the page
 Yes, any language or script is supported.
 
 **Will it slow down my site?**  
-No. It’s lightweight, loads only what’s needed, and uses no external assets.
+No. It's lightweight, loads only on pages with a quote, and uses no external assets.
+
+**What happens to my quotes if I deactivate the plugin?**  
+Quotes saved with 3.2.6 or later stay readable as plain blockquotes (quote and citation, without the buttons).
 
 **Is it compatible with my theme?**  
-Works with any modern WordPress theme.
-
----
-
-## Screenshots
-
-1. A beautifully styled quote block using **QuoteFrameShare** plugin. Shows border, background, shadow, and citation styling with copy and share buttons.
-
-<p align="center">
-  <img width="1198" height="1226" alt="QuoteFrameShareDemo" src="https://github.com/user-attachments/assets/7c92d654-8608-4880-8a12-b83e9d1d57d8" />
-</p> 
-
-2. Apply box shadow and background color for an elegant and professional quote appearance.
-
-<p align="center">
-  <img width="554" height="1288" alt="Block_BoxShadow_QuoteBlock_BG" src="https://github.com/user-attachments/assets/4784588a-e874-47d7-b873-1692bd01ead7" />
-</p>
-
-3. Easily control the visibility and size of the copy/share icons from block settings.
-
-<p align="center">
-  <img width="560" height="1284" alt="BlockSettings_Icon_hide size" src="https://github.com/user-attachments/assets/6ddb3f43-7126-483b-a38d-f5b86079e398" />
-</p>
-
-4. Customize the border, spacing, and padding of your quote block using Gutenberg controls.
-
-<p align="center">
-  <img width="550" height="1280" alt="BlockStyle_Border Spacing" src="https://github.com/user-attachments/assets/41c2edf5-90be-4ff4-8e41-3f27a9cf36cf" />
-</p>
-
----
-
-## Changelog
-
-### 3.2.2
-- Responsive panel: tablet and mobile font sizes, padding, button size, corner radius, and alignment per device ([#16](https://github.com/askhellosatya/quoteframeshare/issues/16))
-- Animated demo in the README ([#12](https://github.com/askhellosatya/quoteframeshare/issues/12))
-
-### 3.2.1
-- Uses the editor's standard color, typography, spacing, border and shadow controls for the block
-- Copy and share buttons work with a keyboard and screen readers
-- Share links work without JavaScript
-- Loads the block's styles and scripts only on pages that use it
-- The plugin is translatable
-- Copy to clipboard works in more browsers
-- Standard X.Y.Z version numbers
-- Block files can no longer be opened directly
-- Declares the minimum WordPress and PHP versions (PHP 8.3 or later)
-
-### 3.2.0.2
-- Changed the stable tag
-- Changed the tested version for WordPress compatibility
-
-### 3.2.0.1
-- Minor fix: Issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
-
-### 🆕 What's New (v3.2.0)
-**Released:** July 20, 2025  
-- Fixed `"Attempt Block Recovery"` issue when re-editing the same page [#3](https://github.com/askhellosatya/quoteframeshare/issues/3)
-- Improved frontend script recovery and block styling
-- Added `src/` folder for better file organization and future development
-- Cleaned up code for better readability and performance
-- Minor UI/UX improvements
-
-### 3.1.8.11
-- Improved Font Awesome icon compatibility
-- Fixed missing icons
-- Enhanced X (Twitter) icon options
-- Minor CSS & accessibility improvements
-- Documentation updates
-
-### 2.1.8
-- Separate typography controls for quote/citation
-- Added X (Twitter) icon
-- Customizable block shadow, padding, margin, border style
-- Improved scalable SVG social icons
-- Copy button with "Copied!" alert
-- Plugin row "View details" link
-- Tested up to WP 6.8
-
-### 1.0.0
-- Initial release
-
----
-
-## Upgrade Notice
-- **3.2.8:** Fixes the position of the “Copied!” message: it now always shows on its own row under the buttons.
-- **3.2.7:** Themes can restyle the quote without !important, the plugin is smaller (no sourcemaps or empty editor stylesheet), and quotes added with 3.2.4 or 3.2.5 get the readable fallback the next time you update their post.
-- **3.2.6:** Same icons in the editor as on the page, no Font Awesome files (the plugin is about 1 MB smaller), quotes stay readable if the plugin is deactivated, and current X share links.
-- **3.2.4:** Quotes now render on the server: accessible buttons and real share links in every view (feeds, REST API, exports), inline SVG icons instead of the 385 KB Font Awesome download, and support for PHP 7.4+. Now requires WordPress 6.5 or later.
-- **3.2.3:** Readme and documentation updates. Includes the 3.2.2 Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones.
-- **3.2.2:** Adds a Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones. Existing quotes keep working; no changes needed.
-- **3.2.0.1** Fixes issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
-- **3.2.0:** Fixes "Attempt Block Recovery" issue and improves styling, structure, and frontend script handling.
-- **2.1.8:** More customization, X (Twitter) icon, improved icons, copy alert.
-- **1.0.0:** Initial release.
+Yes, with any modern WordPress theme.
 
 ---
 
@@ -214,17 +126,28 @@ Works with any modern WordPress theme.
 1. In WordPress, go to **Plugins → Add New**, search for "QuoteFrameShare", then install and activate it. Or download `quoteframeshare-blockquote-share-copy.zip` from the [latest release](https://github.com/askhellosatya/quoteframeshare/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**.
 2. Add the **Quote Frame Share** block in the block editor.
 
-To work on the code, clone this repository and run `npm ci` and `npm run build` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+---
+
+## Changelog
+
+The full changelog is in [`readme.txt`](readme.txt) and on the [releases page](https://github.com/askhellosatya/quoteframeshare/releases). Recent highlights:
+
+- **3.2.8:** "Copied!" always shows on its own row under the buttons.
+- **3.2.7:** Themes can restyle the quote without `!important`; a smaller package.
+- **3.2.6:** The editor shows the same icons as the page; no Font Awesome files (the plugin is about 1 MB smaller); quotes stay readable if the plugin is deactivated; current X and Facebook share links; a citation on its own shows without buttons.
+- **3.2.4:** The block renders on the server, so the accessible buttons and real share links appear everywhere (feeds, REST API, exports); inline SVG icons instead of the 385 KB Font Awesome download; PHP 7.4+, WordPress 6.5+.
+- **3.2.2:** The Responsive panel: tablet and mobile sizes and alignment.
+- **3.2.1:** The editor's standard style controls; keyboard and screen-reader support; share links that work without JavaScript; translations.
 
 ---
-## Try it in your browser
 
-[Open QuoteFrameShare in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/quoteframeshare/main/.wordpress-org/blueprints/blueprint.json): it installs the latest release with a sample page of quotes, no setup needed.
+## Contributing
 
----
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the local setup and the checks to run, and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 ## Contributors
 > *"The heartbeat of open source: You!"* ✨
+
 **Thanks to all who submitted code, fixed issues, or reviewed PRs**:
 
 <a href="https://github.com/askhellosatya/quoteframeshare/graphs/contributors">
@@ -235,11 +158,10 @@ To work on the code, clone this repository and run `npm ci` and `npm run build` 
 
 ## Support & Feedback
 
-For issues, feature requests, or contributions, open an issue or pull request on GitHub.
+For issues, feature requests or questions, [open an issue](https://github.com/askhellosatya/quoteframeshare/issues) on GitHub.
 
 ---
 
 ## License
 
-GPLv2 or later 
-[https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
+GPLv2 or later: [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
