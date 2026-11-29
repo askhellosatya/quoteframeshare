@@ -158,6 +158,9 @@ Works with any modern WordPress theme.
 
 == Upgrade Notice ==
 
+= 3.2.7 =
+Themes can restyle the quote without !important, the plugin is smaller (no sourcemaps or empty editor stylesheet), and quotes added with 3.2.4 or 3.2.5 get the readable fallback the next time you update their post.
+
 = 3.2.6 =
 Same icons in the editor as on the page, no Font Awesome files (the plugin is about 1 MB smaller), quotes stay readable if the plugin is deactivated, and current X share links.
 

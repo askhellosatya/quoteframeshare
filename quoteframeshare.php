@@ -342,7 +342,9 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		$html .= '<p>' . wp_kses_post( $a['quote'] ) . '</p>';
 	}
 	if ( '' !== $cite_text ) {
-		$cite_style = 'font-size:' . (float) $a['citationFontSize'] . 'px;';
+		// A custom property, not font-size, so the Responsive panel can override it
+		// from the stylesheet (style.scss) without !important.
+		$cite_style = '--qfs-cite:' . (float) $a['citationFontSize'] . 'px;';
 		if ( 'inherit' !== $a['citationFontFamily'] ) {
 			$cite_style .= 'font-family:' . $a['citationFontFamily'] . ';';
 		}
@@ -361,7 +363,7 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 	}
 
 	$size     = (float) $a['btnSize'] > 0 ? (float) $a['btnSize'] : 64;
-	$btn_size = 'width:' . $size . 'px;height:' . $size . 'px;';
+	$btn_size = '--qfs-btn:' . $size . 'px;'; // Applied by style.scss, overridable per device.
 	$buttons  = '';
 
 	if ( $a['showCopy'] ) {

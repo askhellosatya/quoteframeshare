@@ -71,6 +71,8 @@ phpunit-integration.xml.dist
 # Build output
 /release
 *.zip
+# Sourcemaps are for development only
+*.map
 
 # OS files
 .DS_Store

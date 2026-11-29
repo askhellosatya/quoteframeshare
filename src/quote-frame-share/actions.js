@@ -46,7 +46,8 @@ export function QfsIcon( { name, fallback } ) {
  */
 export default function QfsActions( { attributes, onCopy } ) {
 	const size = attributes.btnSize > 0 ? attributes.btnSize : 64;
-	const style = { width: `${ size }px`, height: `${ size }px` };
+	// A custom property, as on the page (see style.scss).
+	const style = { '--qfs-btn': `${ size }px` };
 	const shown = NETWORKS.filter( ( [ , key ] ) => attributes[ key ] );
 
 	if ( ! attributes.showCopy && ! shown.length ) {
