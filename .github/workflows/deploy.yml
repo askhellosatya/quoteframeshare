@@ -19,6 +19,10 @@ name: Deploy
 #
 #   wporg  WordPress.org plugin SVN: trunk/, tags/X.Y.Z/ and assets/
 #          (assets come from .wordpress-org/ in this repo, if present).
+#          A manual run with "readme_only" ticked updates only readme.txt (in
+#          trunk/ and tags/<latest release>/) and assets/ from the branch it runs
+#          on, without a new version: for readme and directory-image changes
+#          merged with the release:none label.
 #          vars:    WPORG_SLUG (defaults to PLUGIN_SLUG, then the repo name)
 #          secrets: SVN_USERNAME, SVN_PASSWORD
 #
@@ -47,6 +51,11 @@ on:
       deploy:
         description: Upload after the connection check (also needs DEPLOY_ENABLED=true).
         required: true
+        default: false
+        type: boolean
+      readme_only:
+        description: WordPress.org only - update readme.txt and assets of the latest release from this branch, without a new version.
+        required: false
         default: false
         type: boolean
 
@@ -84,7 +93,9 @@ jobs:
       - name: Check out the released commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ steps.tag.outputs.tag }}
+          # readme_only reads readme.txt and .wordpress-org/ from the branch
+          # the workflow runs on; a normal deploy uses the release tag.
+          ref: ${{ inputs.readme_only && github.sha || steps.tag.outputs.tag }}
 
       - name: Build package
         id: pkg
@@ -140,7 +151,7 @@ jobs:
           EOF
 
       - name: FTPS - upload
-        if: env.DEPLOY_METHOD == 'ftps' && env.UPLOAD == 'true'
+        if: env.DEPLOY_METHOD == 'ftps' && env.UPLOAD == 'true' && inputs.readme_only != true
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -190,7 +201,7 @@ jobs:
             "$SSH_USER@$SSH_HOST" "test -d \"\$(dirname '$SSH_REMOTE_PATH')\" && echo connected"
 
       - name: SSH - upload
-        if: env.DEPLOY_METHOD == 'ssh' && env.UPLOAD == 'true'
+        if: env.DEPLOY_METHOD == 'ssh' && env.UPLOAD == 'true' && inputs.readme_only != true
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -228,7 +239,7 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
       - name: WordPress.org - commit trunk, tag and assets
-        if: env.DEPLOY_METHOD == 'wporg' && env.UPLOAD == 'true'
+        if: env.DEPLOY_METHOD == 'wporg' && env.UPLOAD == 'true' && inputs.readme_only != true
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
@@ -255,3 +266,33 @@ jobs:
           svn commit --non-interactive --no-auth-cache \
             --username "$SVN_USERNAME" --password "$SVN_PASSWORD" \
             --message "Release $VERSION"
+
+      - name: WordPress.org - update readme and assets (no new version)
+        if: env.DEPLOY_METHOD == 'wporg' && env.UPLOAD == 'true' && inputs.readme_only == true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          URL: ${{ steps.wporg.outputs.url }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          set -euo pipefail
+          stable=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/ip' readme.txt | head -n 1)
+          [ "$stable" = "$VERSION" ] || { echo "::error::readme.txt Stable tag ($stable) is not the latest release ($VERSION)"; exit 1; }
+          svn_dir="$RUNNER_TEMP/svn"
+          svn checkout --depth immediates --non-interactive "$URL" "$svn_dir"
+          cd "$svn_dir"
+          svn ls "$URL/tags/$VERSION" --non-interactive >/dev/null 2>&1 \
+            || { echo "::error::tags/$VERSION is not on WordPress.org yet; deploy the release first"; exit 1; }
+          svn update --set-depth infinity --non-interactive trunk assets "tags/$VERSION"
+          cp "$GITHUB_WORKSPACE/readme.txt" trunk/readme.txt
+          cp "$GITHUB_WORKSPACE/readme.txt" "tags/$VERSION/readme.txt"
+          if [ -d "$GITHUB_WORKSPACE/.wordpress-org" ]; then
+            rsync -rc --delete --exclude='.svn' "$GITHUB_WORKSPACE/.wordpress-org/" assets/
+          fi
+          svn add --force --quiet assets
+          svn status | awk '/^!/ {print $2}' | xargs -r svn delete --quiet
+          svn status
+          if [ -z "$(svn status)" ]; then echo "Nothing changed."; exit 0; fi
+          svn commit --non-interactive --no-auth-cache \
+            --username "$SVN_USERNAME" --password "$SVN_PASSWORD" \
+            --message "Update readme and assets for $VERSION (no new version)"
