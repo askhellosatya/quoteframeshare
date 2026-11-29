@@ -77,10 +77,23 @@ Works with any modern WordPress theme.
 
 == Changelog ==
 
-= 3.2.2 =
+= 3.2.4 =
+* Accessible buttons and real share links everywhere the quote appears
+* The block can be rendered through the REST API
+* Load only the icons the block uses instead of the full Font Awesome set
+* Copied and shared quotes match the curly quotes shown on the page
+* An empty quote no longer shares stray quotation marks
+* Screen readers announce “Copied!” every time
+* Themes can restyle the share button colors
+* Support PHP 7.4 and later
+* Declare the WordPress version the block really needs
 
-* Add animated GIF in README (#12)
-* Enable Device-Specific Style Controls & Fluid Typography for Improved Mobile UX (#16)
+= 3.2.3 =
+* Add the 3.2.2 upgrade notice and bring the README up to date
+
+= 3.2.2 =
+* Add animated GIF in README
+* Enable Device-Specific Style Controls & Fluid Typography for Improved Mobile UX
 
 = 3.2.1 =
 * Use the editor's standard color, typography, spacing, border and shadow controls for the block
@@ -98,7 +111,7 @@ Works with any modern WordPress theme.
 - Changed the tested version for WordPress compatibility
 
 = 3.2.0.1 =  
-- Minor fix: Issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
+- Minor fix: the Plugins screen no longer shows two "View details" links
 = 3.2.0 =
 **Release date:** **2025-07-20**
 - Fixed "Attempt Block Recovery" issue when re-editing the same page
@@ -128,6 +141,9 @@ Works with any modern WordPress theme.
 
 == Upgrade Notice ==
 
+= 3.2.5 =
+Readme update: the full changelog for 3.2.3 and 3.2.4 on WordPress.org. No code changes.
+
 = 3.2.4 =
 Quotes now render on the server: accessible buttons and real share links in every view (feeds, REST API, exports), inline SVG icons instead of the 385 KB Font Awesome download, and support for PHP 7.4+. Now requires WordPress 6.5 or later.
 
@@ -142,7 +158,7 @@ Adds a Responsive panel: set the quote and citation size, padding, button size, 
 - Changed the tested version for WordPress compatibility
 
 = 3.2.0.1 =
-Fixes Issue [#17](https://github.com/askhellosatya/quoteframeshare/issues/17)
+Fixes the duplicate "View details" link on the Plugins screen.
 = 3.2.0 =
 Fixes "Attempt Block Recovery" issue and improves styling, structure, and frontend script handling.
 
