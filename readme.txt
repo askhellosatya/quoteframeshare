@@ -3,7 +3,7 @@ Contributors: hellosatya, bhargavbhandari90, hchouhan, mkrndmane
 Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 3.2.7
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -72,11 +72,13 @@ Works with any modern WordPress theme.
 
 == Screenshots ==
 
-1. A beautifully styled quote block using the QuoteFrameShare plugin. 
-2. Shows border, background, shadow, and citation styling with copy and share buttons.
-3. Apply box shadow and background color for an elegant and professional quote appearance.
+1. A beautifully styled quote block using the QuoteFrameShare plugin.
+2. Style the quote with the block editor's standard controls: text and background color, font size and line height.
+3. Set padding, margin, border, corner radius and shadow in the Dimensions and Borders panels.
 4. Easily control the visibility and size of the copy/share icons from block settings.
-5. Customize the border, spacing, and padding of your quote block using Gutenberg controls.
+5. Give the citation its own font size, family, weight and color, and set the block's maximum width.
+6. Use the Responsive panel to change sizes, padding and alignment for tablets and phones; the editor previews each device.
+7. On the page: the same quotes on desktop and on a phone, where the Responsive settings make the text and buttons smaller.
 
 == Changelog ==
 

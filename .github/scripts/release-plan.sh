@@ -15,6 +15,7 @@
 #   .distignore does not exclude).
 # - Bump: patch, or minor/major when a released PR has the label
 #   release:minor / release:major (the highest wins).
+# - No release when the merged PR has the label release:none.
 # - Changelog: the titles of the issues closed by the released PRs, so issue
 #   titles are user-facing (and never name trademarks such as "Gutenberg").
 #   Issues labelled changelog:skip (dev-only work) are left out. A commit
@@ -49,6 +50,21 @@ if [ -z "$last" ]; then
 fi
 
 echo "Last release: $last"
+
+# A PR labelled release:none ships no version, for example a readme or
+# directory-image update that goes to WordPress.org with the Deploy workflow's
+# "readme_only" option instead. Its changes go out with the next real release.
+head_pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$(git rev-parse HEAD)/pulls" --jq '.[0].number // empty') \
+	|| { echo "::error::Could not read the PR of $(git rev-parse --short HEAD). Nothing was released; re-run this workflow." >&2; exit 1; }
+if [ -n "$head_pr" ]; then
+	head_labels=$(gh api "repos/$GITHUB_REPOSITORY/issues/$head_pr/labels" --jq '.[].name') \
+		|| { echo "::error::Could not read the labels of PR #$head_pr. Nothing was released; re-run this workflow." >&2; exit 1; }
+	if printf '%s\n' "$head_labels" | grep -qx 'release:none'; then
+		echo "PR #$head_pr is labelled release:none: no release."
+		out "release=false"
+		exit 0
+	fi
+fi
 
 changes=$(package_diff "$last" HEAD)
 if [ -z "$changes" ]; then
