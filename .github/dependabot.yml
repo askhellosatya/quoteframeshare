@@ -22,8 +22,8 @@ updates:
     groups:
       npm:
         patterns: ['*']
-    # The front end loads its own copy of Font Awesome 6 (assets/fontawesome),
-    # so the editor's copy stays on 6 too; upgrade both together by hand.
+    # Font Awesome's major versions rename icons: upgrade it by hand, check the
+    # names in bin/icons.js and the editor, and run `npm run build`.
     ignore:
       - dependency-name: '@fortawesome/fontawesome-free'
         update-types: ['version-update:semver-major']

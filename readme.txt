@@ -2,10 +2,10 @@
 Contributors: hellosatya, bhargavbhandari90, hchouhan, mkrndmane
 Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
-Requires at least: 5.8
+Requires at least: 6.5
 Tested up to: 7.1
 Stable tag: 3.2.3
-Requires PHP: 8.3
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,9 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.2.4 =
+Quotes now render on the server: accessible buttons and real share links in every view (feeds, REST API, exports), inline SVG icons instead of the 385 KB Font Awesome download, and support for PHP 7.4+. Now requires WordPress 6.5 or later.
 
 = 3.2.3 =
 Readme and documentation updates. Includes the 3.2.2 Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones.

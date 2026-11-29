@@ -27,6 +27,7 @@ return array(
 		return 'quote_text=' . ( false !== strpos( $html, 'Simplicity is the soul of efficiency.' ) ? 'yes' : 'no' )
 			. ' share_href=' . ( false !== strpos( $html, 'href="https://www.facebook.com/sharer/' ) ? 'yes' : 'no' )
 			. ' tabindex_left=' . substr_count( $html, 'tabindex="-1"' )
-			. ' aria_labels=' . substr_count( $html, 'aria-label=' );
+			. ' aria_labels=' . substr_count( $html, 'aria-label=' )
+			. ' svg_icons=' . substr_count( $html, '<svg class="qfs-icon"' );
 	},
 );

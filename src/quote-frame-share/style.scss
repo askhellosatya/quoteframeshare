@@ -68,7 +68,7 @@
             height: 48px;
             border-radius: 8px;
             margin: 0 4px;
-            background: #222;
+            background: var(--qfs-copy-bg, #222);
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
             border: none;
             padding: 0;
@@ -84,6 +84,16 @@
                 outline: 2px solid currentColor;
                 outline-offset: 3px;
                 box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1e3a8a;
+            }
+
+            // Icons drawn by the server as inline SVG (the editor uses the
+            // Font Awesome font instead).
+            .qfs-icon {
+                display: block;
+                width: 50%;
+                height: 50%;
+                color: #fff;
+                fill: currentColor;
             }
 
             i {
@@ -111,7 +121,7 @@
         }
 
         .qfs-x {
-            background: #000 !important;
+            background: var(--qfs-x-bg, #000) !important;
 
             i {
                 font-family: "Font Awesome 6 Brands" !important;
@@ -129,16 +139,22 @@
             }
         }
 
+        // Themes can set --qfs-copy-bg, --qfs-facebook-bg, --qfs-whatsapp-bg,
+        // --qfs-telegram-bg and --qfs-x-bg to restyle the buttons.
+        .qfs-copy {
+            background: var(--qfs-copy-bg, #222) !important;
+        }
+
         .qfs-facebook {
-            background: #1877F3 !important;
+            background: var(--qfs-facebook-bg, #1877F2) !important;
         }
 
         .qfs-whatsapp {
-            background: #25D366 !important;
+            background: var(--qfs-whatsapp-bg, #25D366) !important;
         }
 
         .qfs-telegram {
-            background: #0088cc !important;
+            background: var(--qfs-telegram-bg, #0088cc) !important;
         }
     }
 
@@ -154,8 +170,28 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
         animation: fadeInOut 1.2s;
 
-        &[hidden] {
-            display: none;
+        // Idle: visually hidden but still in the page, so the live region
+        // is announced reliably (see assets/js/frontend.js).
+        &:not(.is-visible):not(:empty),
+        &:empty {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+            animation: none;
+        }
+
+        // Shown on its own row under the buttons, so they don't move.
+        &.is-visible {
+            order: 99;
+            flex-basis: 100%;
+            max-width: max-content;
+            margin: 0.5em auto 0;
         }
 
         // A failed copy stays readable until it hides.
