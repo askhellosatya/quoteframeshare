@@ -4,17 +4,15 @@ import {
 	SelectControl,
 	RangeControl,
 	ColorPalette,
-	Button,
 } from '@wordpress/components';
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
 	RichText,
 	InspectorControls,
 	useBlockProps,
 } from '@wordpress/block-editor';
-import '@fortawesome/fontawesome-free/css/all.min.css';
-import { getSocialBg } from './utils/getSocialBg';
+import QfsActions from './actions';
 import { responsiveVars } from './utils/responsive';
 import ResponsivePanel from './responsive-panel';
 
@@ -54,6 +52,9 @@ export default function Edit( { attributes, setAttributes } ) {
 		quote,
 		citation,
 	} = attributes;
+
+	// Like the page: no Copy or share buttons until there is quote text.
+	const hasQuote = !! ( quote || '' ).replace( /<[^>]*>/g, '' ).trim();
 
 	const blockProps = useBlockProps( {
 		className: 'qfs-blockquote',
@@ -475,130 +476,12 @@ export default function Edit( { attributes, setAttributes } ) {
 						color: citationColor,
 					} }
 				/>
-				<div className="qfs-actions">
-					{ showCopy && (
-						<Button
-							className="qfs-copy"
-							type="button"
-							label={ __(
-								'Copy quote',
-								'quoteframeshare-blockquote-share-copy'
-							) }
-							style={ {
-								width: `${ btnSize }px`,
-								height: `${ btnSize }px`,
-								textDecoration: 'none',
-								background: getSocialBg( 'copy' ),
-							} }
-							onClick={ showCopied }
-						>
-							<i
-								aria-hidden="true"
-								className={ `fa ${ copyIcon }` }
-							></i>
-						</Button>
-					) }
-					{ showFacebook && (
-						<span
-							className="qfs-share qfs-facebook"
-							role="img"
-							aria-label={ sprintf(
-								/* translators: %s: social network name, such as Facebook. */
-								__(
-									'Share on %s',
-									'quoteframeshare-blockquote-share-copy'
-								),
-								'Facebook'
-							) }
-							style={ {
-								width: `${ btnSize }px`,
-								height: `${ btnSize }px`,
-								textDecoration: 'none',
-								background: getSocialBg( 'facebook' ),
-							} }
-						>
-							<i
-								aria-hidden="true"
-								className={ `fa-brands ${ facebookIcon }` }
-							></i>
-						</span>
-					) }
-					{ showWhatsapp && (
-						<span
-							className="qfs-share qfs-whatsapp"
-							role="img"
-							aria-label={ sprintf(
-								/* translators: %s: social network name, such as Facebook. */
-								__(
-									'Share on %s',
-									'quoteframeshare-blockquote-share-copy'
-								),
-								'WhatsApp'
-							) }
-							style={ {
-								width: `${ btnSize }px`,
-								height: `${ btnSize }px`,
-								textDecoration: 'none',
-								background: getSocialBg( 'whatsapp' ),
-							} }
-						>
-							<i
-								aria-hidden="true"
-								className={ `fa-brands ${ whatsappIcon }` }
-							></i>
-						</span>
-					) }
-					{ showTelegram && (
-						<span
-							className="qfs-share qfs-telegram"
-							role="img"
-							aria-label={ sprintf(
-								/* translators: %s: social network name, such as Facebook. */
-								__(
-									'Share on %s',
-									'quoteframeshare-blockquote-share-copy'
-								),
-								'Telegram'
-							) }
-							style={ {
-								width: `${ btnSize }px`,
-								height: `${ btnSize }px`,
-								textDecoration: 'none',
-								background: getSocialBg( 'telegram' ),
-							} }
-						>
-							<i
-								aria-hidden="true"
-								className={ `fa-brands ${ telegramIcon }` }
-							></i>
-						</span>
-					) }
-					{ showX && (
-						<span
-							className="qfs-share qfs-x"
-							role="img"
-							aria-label={ sprintf(
-								/* translators: %s: social network name, such as Facebook. */
-								__(
-									'Share on %s',
-									'quoteframeshare-blockquote-share-copy'
-								),
-								'X'
-							) }
-							style={ {
-								width: `${ btnSize }px`,
-								height: `${ btnSize }px`,
-								textDecoration: 'none',
-								background: getSocialBg( 'x' ),
-							} }
-						>
-							<i
-								aria-hidden="true"
-								className={ `fa-brands ${ xIcon }` }
-							></i>
-						</span>
-					) }
-				</div>
+				{ hasQuote && (
+					<QfsActions
+						attributes={ attributes }
+						onCopy={ showCopied }
+					/>
+				) }
 				{ copied && (
 					<div className="qfs-copied-alert is-visible" role="status">
 						{ __(

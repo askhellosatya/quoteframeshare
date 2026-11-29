@@ -58,6 +58,9 @@ Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mob
 = Can I disable certain social icons? =
 Absolutely. Toggle each icon in block settings.
 
+= Why does Facebook share only the link, not the quote? =
+Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
+
 = Does it support Hindi or Unicode text? =
 Yes, any language or script is supported.
 
@@ -144,6 +147,9 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.2.6 =
+Same icons in the editor as on the page, no Font Awesome files (the plugin is about 1 MB smaller), quotes stay readable if the plugin is deactivated, and current X share links.
 
 = 3.2.5 =
 Readme update: the full changelog for 3.2.3 and 3.2.4 on WordPress.org. No code changes.

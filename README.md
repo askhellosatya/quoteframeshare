@@ -77,10 +77,10 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 
 The share links are written into the page, so they work even without JavaScript, and each button has a screen-reader label.
 
-- **Facebook:** Shares quote + URL.
+- **Facebook:** Shares the URL (Facebook builds the post from the page's title, description and image).
 - **WhatsApp:** Shares quote + URL (mobile optimized).
 - **Telegram:** Shares quote + URL.
-- **X (Twitter):** Shares quote + URL.
+- **X:** Shares quote + URL.
 
 ### Copy to Clipboard
 
@@ -99,6 +99,9 @@ Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mob
 
 **Can I disable certain social icons?**  
 Absolutely. Toggle each icon in block settings.
+
+**Why does Facebook share only the link, not the quote?**  
+Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
 
 **Does it support Hindi or Unicode text?**  
 Yes, any language or script is supported.
@@ -193,6 +196,7 @@ Works with any modern WordPress theme.
 ---
 
 ## Upgrade Notice
+- **3.2.6:** Same icons in the editor as on the page, no Font Awesome files (the plugin is about 1 MB smaller), quotes stay readable if the plugin is deactivated, and current X share links.
 - **3.2.4:** Quotes now render on the server: accessible buttons and real share links in every view (feeds, REST API, exports), inline SVG icons instead of the 385 KB Font Awesome download, and support for PHP 7.4+. Now requires WordPress 6.5 or later.
 - **3.2.3:** Readme and documentation updates. Includes the 3.2.2 Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones.
 - **3.2.2:** Adds a Responsive panel: set the quote and citation size, padding, button size, corner radius and alignment separately for tablets and phones. Existing quotes keep working; no changes needed.
@@ -217,19 +221,6 @@ To work on the code, clone this repository and run `npm ci` and `npm run build` 
 
 ---
 
-## How changes ship
-
-```
-issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  →  automatic release  →  deploy (if enabled)
-```
-
-- **`main` is protected.** Changes go through pull requests, merged with squash.
-- **Every PR closes an issue.** The *Linked issue* check fails a PR whose description has no `Closes #N`.
-- **CI** runs on every PR: PHP syntax, PHPCS and PHPStan (report-only for now), JS/CSS lint (report-only), the block build check and WordPress Plugin Check.
-- **Releases are automatic.** On each merge to `main`, the [Release workflow](.github/workflows/release.yml) releases only if the plugin zip would change (everything [`.distignore`](.distignore) doesn't exclude). It bumps the version (patch by default, or minor/major with the `release:minor` / `release:major` label), writes the version and changelog (one line per closed issue title) into `readme.txt` and the plugin header, tags `vX.Y.Z` and publishes a GitHub release with `quoteframeshare-blockquote-share-copy.zip` (the WordPress.org slug, so it installs into the same folder). Don't edit the version or changelog by hand; label dev-only issues `changelog:skip`.
-- **Each release is deployed to WordPress.org.** The [Deploy workflow](.github/workflows/deploy.yml) uploads it to WordPress.org SVN while the repo variable `DEPLOY_ENABLED` is `true` (it is now); set it to `false` to pause deploys.
-
----
 ## Contributors
 > *"The heartbeat of open source: You!"* ✨
 **Thanks to all who submitted code, fixed issues, or reviewed PRs**:

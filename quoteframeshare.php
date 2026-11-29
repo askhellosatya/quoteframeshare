@@ -119,10 +119,12 @@ function quoteframeshare_plain_text( $html ) {
 function quoteframeshare_share_urls( $text, $url ) {
 	$with_url = trim( $text . ' ' . $url );
 	return array(
-		'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) . ( '' !== $text ? '&quote=' . rawurlencode( $text ) : '' ),
+		// Facebook takes only the link (it ignores any text parameter) and
+		// shows the page's own title, description and image.
+		'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ),
 		'whatsapp' => 'https://wa.me/?text=' . rawurlencode( $with_url ),
 		'telegram' => 'https://t.me/share/url?url=' . rawurlencode( $url ) . ( '' !== $text ? '&text=' . rawurlencode( $text ) : '' ),
-		'x'        => 'https://twitter.com/intent/tweet?text=' . rawurlencode( $with_url ),
+		'x'        => 'https://x.com/intent/post?text=' . rawurlencode( $with_url ),
 	);
 }
 
@@ -351,6 +353,11 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 			$cite_style .= 'color:' . $a['citationColor'] . ';';
 		}
 		$html .= '<cite style="' . esc_attr( safecss_filter_attr( $cite_style ) ) . '">' . wp_kses_post( $a['citation'] ) . '</cite>';
+	}
+
+	// A citation on its own is shown without Copy or share buttons.
+	if ( '' === $quote_text ) {
+		return $html . '</blockquote>';
 	}
 
 	$size     = (float) $a['btnSize'] > 0 ? (float) $a['btnSize'] : 64;
