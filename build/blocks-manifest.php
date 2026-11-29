@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'satya/quoteframeshare',
-		'version' => '3.2.4',
+		'version' => '3.2.5',
 		'title' => 'Quote Frame Share',
 		'category' => 'widgets',
 		'icon' => 'format-quote',
