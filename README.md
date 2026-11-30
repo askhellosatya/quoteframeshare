@@ -132,6 +132,7 @@ Yes, with any modern WordPress theme.
 
 The full changelog is in [`readme.txt`](readme.txt) and on the [releases page](https://github.com/askhellosatya/quoteframeshare/releases). Recent highlights:
 
+- **3.2.9:** Older quotes moved with the WordPress Importer open without "Attempt Block Recovery".
 - **3.2.8:** "Copied!" always shows on its own row under the buttons.
 - **3.2.7:** Themes can restyle the quote without `!important`; a smaller package.
 - **3.2.6:** The editor shows the same icons as the page; no Font Awesome files (the plugin is about 1 MB smaller); quotes stay readable if the plugin is deactivated; current X and Facebook share links; a citation on its own shows without buttons.

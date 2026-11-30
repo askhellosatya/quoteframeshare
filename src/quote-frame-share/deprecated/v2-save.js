@@ -1,6 +1,7 @@
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 
-// v2 save (3.2.1 to 3.2.3): static markup. Kept unchanged so posts saved by
+// v2 save (3.2.1 to 3.2.3): static markup. Kept unchanged, apart from reading
+// the share links back from the post (see saved-links.js), so posts saved by
 // those versions still validate; they are re-saved as a server-rendered block.
 
 // Kept identical to v1 so saved markup doesn't change for social buttons.
@@ -41,6 +42,10 @@ export default function save( { attributes } ) {
 		telegramIcon,
 		showX,
 		xIcon,
+		savedFacebookHref = '#',
+		savedWhatsappHref = '#',
+		savedTelegramHref = '#',
+		savedXHref = '#',
 		btnSize,
 		citationFontSize,
 		citationFontFamily,
@@ -99,7 +104,7 @@ export default function save( { attributes } ) {
 				{ showFacebook && (
 					<a
 						className="qfs-share qfs-facebook"
-						href="#"
+						href={ savedFacebookHref }
 						target="_blank"
 						rel="noopener noreferrer"
 						tabIndex={ -1 }
@@ -112,7 +117,7 @@ export default function save( { attributes } ) {
 				{ showWhatsapp && (
 					<a
 						className="qfs-share qfs-whatsapp"
-						href="#"
+						href={ savedWhatsappHref }
 						target="_blank"
 						rel="noopener noreferrer"
 						tabIndex={ -1 }
@@ -125,7 +130,7 @@ export default function save( { attributes } ) {
 				{ showTelegram && (
 					<a
 						className="qfs-share qfs-telegram"
-						href="#"
+						href={ savedTelegramHref }
 						target="_blank"
 						rel="noopener noreferrer"
 						tabIndex={ -1 }
@@ -138,7 +143,7 @@ export default function save( { attributes } ) {
 				{ showX && (
 					<a
 						className="qfs-share qfs-x"
-						href="#"
+						href={ savedXHref }
 						target="_blank"
 						rel="noopener noreferrer"
 						tabIndex={ -1 }
