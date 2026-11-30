@@ -12,6 +12,10 @@ export default function saveV1( { attributes } ) {
 		telegramIcon,
 		showX,
 		xIcon,
+		savedFacebookHref = '#',
+		savedWhatsappHref = '#',
+		savedTelegramHref = '#',
+		savedXHref = '#',
 		btnSize,
 		quoteFontSize,
 		quoteFontFamily,
@@ -112,7 +116,7 @@ export default function saveV1( { attributes } ) {
 					{ showFacebook && (
 						<a
 							className="qfs-share qfs-facebook"
-							href="#"
+							href={ savedFacebookHref }
 							target="_blank"
 							rel="noopener noreferrer"
 							tabIndex={ -1 }
@@ -125,7 +129,7 @@ export default function saveV1( { attributes } ) {
 					{ showWhatsapp && (
 						<a
 							className="qfs-share qfs-whatsapp"
-							href="#"
+							href={ savedWhatsappHref }
 							target="_blank"
 							rel="noopener noreferrer"
 							tabIndex={ -1 }
@@ -138,7 +142,7 @@ export default function saveV1( { attributes } ) {
 					{ showTelegram && (
 						<a
 							className="qfs-share qfs-telegram"
-							href="#"
+							href={ savedTelegramHref }
 							target="_blank"
 							rel="noopener noreferrer"
 							tabIndex={ -1 }
@@ -151,7 +155,7 @@ export default function saveV1( { attributes } ) {
 					{ showX && (
 						<a
 							className="qfs-share qfs-x"
-							href="#"
+							href={ savedXHref }
 							target="_blank"
 							rel="noopener noreferrer"
 							tabIndex={ -1 }

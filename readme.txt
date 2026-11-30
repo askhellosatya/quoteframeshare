@@ -169,6 +169,9 @@ Works with any modern WordPress theme.
 
 == Upgrade Notice ==
 
+= 3.2.9 =
+Fixes "Attempt Block Recovery" on older quotes after moving posts with the WordPress Importer. Quotes that were already imported open normally after updating.
+
 = 3.2.8 =
 Fixes the position of the “Copied!” message: it now always shows on its own row under the buttons.
 

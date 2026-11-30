@@ -12,6 +12,7 @@ import saveV1 from './v1-save';
 import v1Metadata from './v1-block.json';
 import saveV2 from './v2-save';
 import v2Metadata from './v2-block.json';
+import { savedLinkAttributes, withoutSavedLinks } from './saved-links';
 
 /**
  * v1 values that match the v2 stylesheet defaults. These are not copied into
@@ -130,11 +131,11 @@ export function migrateV1( attributes ) {
 }
 
 const v1 = {
-	attributes: v1Metadata.attributes,
+	attributes: { ...v1Metadata.attributes, ...savedLinkAttributes },
 	supports: v1Metadata.supports,
 	save: saveV1,
 	migrate: ( attributes ) => {
-		const [ migrated ] = migrateV1( attributes );
+		const [ migrated ] = migrateV1( withoutSavedLinks( attributes ) );
 		// v1's wrapper <div> carried the block class; don't keep it as a
 		// custom class on the migrated block.
 		const className = ( migrated.className || '' )
@@ -150,9 +151,10 @@ const v1 = {
 // v2 (3.2.1 to 3.2.3): static markup with core block supports. Same
 // attributes as now; only the saved markup is dropped.
 const v2 = {
-	attributes: v2Metadata.attributes,
+	attributes: { ...v2Metadata.attributes, ...savedLinkAttributes },
 	supports: v2Metadata.supports,
 	save: saveV2,
+	migrate: withoutSavedLinks,
 };
 
 // v3 (3.2.4 to 3.2.5): server-rendered with nothing saved. Now a static
@@ -163,6 +165,6 @@ const v3 = {
 	save: () => null,
 };
 
-// The editor uses the first deprecation that matches. v3's empty save matches
-// any content, so it must come last, after the versions that saved markup.
+// The editor uses the first deprecation that matches. Each matches only its own
+// saved markup (v3 only blocks with none), so the order doesn't matter.
 export default [ v2, v1, v3 ];
