@@ -4,7 +4,7 @@
 **Tags:** blockquote, social share, copy to clipboard, quotes  
 **Requires at least:** 6.5  
 **Tested up to:** 7.2  
-**Stable tag:** 3.2.8  
+**Stable tag:** 3.2.9  
 **Requires PHP:** 7.4  
 **License:** GPLv2 or later  
 
