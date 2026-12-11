@@ -24,6 +24,14 @@ if ( ! defined( 'QUOTEFRAMESHARE_VERSION' ) ) {
 	define( 'QUOTEFRAMESHARE_VERSION', '3.2.9' );
 }
 
+if ( ! defined( 'QUOTEFRAMESHARE_EXTENSION_API' ) ) {
+	/**
+	 * Version of the hooks other plugins can use to extend the block, such as
+	 * the quoteframeshare_action_buttons filter. Raised when hooks are added.
+	 */
+	define( 'QUOTEFRAMESHARE_EXTENSION_API', 1 );
+}
+
 
 
 /**
@@ -406,6 +414,37 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 			quoteframeshare_icon( $a[ $info[2] ], $info[3] )
 		);
 	}
+
+	/**
+	 * Filters the Copy and share buttons of one quote, so other plugins can
+	 * add their own button to the row. Escape everything you add.
+	 *
+	 * @since 3.2.10
+	 *
+	 * @param string $buttons    Buttons HTML.
+	 * @param array  $attributes Block attributes, with defaults.
+	 * @param array  $context {
+	 *     About the quote.
+	 *
+	 *     @type string $quote_text Quote as plain text.
+	 *     @type string $cite_text  Citation as plain text.
+	 *     @type string $share_text Text the share buttons send (quote and citation).
+	 *     @type string $url        URL of the page being shared.
+	 *     @type string $btn_style  Inline style that sizes a button like the others.
+	 * }
+	 */
+	$buttons = (string) apply_filters(
+		'quoteframeshare_action_buttons',
+		$buttons,
+		$a,
+		array(
+			'quote_text' => $quote_text,
+			'cite_text'  => $cite_text,
+			'share_text' => $text,
+			'url'        => $url,
+			'btn_style'  => $btn_size,
+		)
+	);
 
 	if ( '' !== $buttons ) {
 		$html .= '<div class="qfs-actions">' . $buttons . '</div>';
