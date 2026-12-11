@@ -115,7 +115,8 @@ add_filter( 'register_block_type_args', 'quoteframeshare_block_type_args', 10, 2
  * @return string
  */
 function quoteframeshare_plain_text( $html ) {
-	$text = trim( wp_strip_all_tags( (string) $html ) );
+	// Line breaks (poems, couplets) become new lines, not run-together words.
+	$text = trim( wp_strip_all_tags( (string) preg_replace( '/<br\s*\/?>/i', "\n", (string) $html ) ) );
 	return '' === $text ? '' : trim( html_entity_decode( wptexturize( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 }
 
@@ -364,7 +365,18 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		if ( $a['citationColor'] ) {
 			$cite_style .= 'color:' . $a['citationColor'] . ';';
 		}
-		$html .= '<cite style="' . esc_attr( safecss_filter_attr( $cite_style ) ) . '">' . wp_kses_post( $a['citation'] ) . '</cite>';
+		$cite_html = '<cite style="' . esc_attr( safecss_filter_attr( $cite_style ) ) . '">' . wp_kses_post( $a['citation'] ) . '</cite>';
+
+		/**
+		 * Filters the citation's HTML, so add-ons can wrap it, such as an
+		 * author photo beside it or a role under it. Escape everything you add.
+		 *
+		 * @since 3.2.10
+		 *
+		 * @param string $cite_html  The <cite> element.
+		 * @param array  $attributes Block attributes, with defaults.
+		 */
+		$html .= (string) apply_filters( 'quoteframeshare_citation_html', $cite_html, $a );
 	}
 
 	// A citation on its own is shown without Copy or share buttons.
@@ -388,7 +400,9 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		);
 	}
 
-	$text = '' !== $quote_text ? '“' . $quote_text . '”' : '';
+	// Share links can't carry line breaks (esc_url() strips them), so the lines
+	// of a poem are joined with " / ", the usual way to quote verse inline.
+	$text = '' !== $quote_text ? '“' . preg_replace( '/\s*\n\s*/', ' / ', $quote_text ) . '”' : '';
 	if ( '' !== $cite_text ) {
 		$text .= ( '' !== $text ? ' ' : '' ) . '— ' . $cite_text;
 	}

@@ -168,6 +168,8 @@ wp.hooks.addFilter( 'quoteframeshare.editorActions', 'my-plugin/button', ( extra
 ] );
 ```
 
+**Around the citation**, the PHP filter `quoteframeshare_citation_html( $cite_html, $attributes )` and the JavaScript filter `quoteframeshare.editorCitation( element, attributes )` let you wrap the `<cite>`, for example with an author photo beside it.
+
 Add your own block attributes with the `block_type_metadata` filter on `satya/quoteframeshare`, and keep them prefixed. The block's name never changes.
 
 ---
