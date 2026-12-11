@@ -142,6 +142,36 @@ The full changelog is in [`readme.txt`](readme.txt) and on the [releases page](h
 
 ---
 
+## Extending the block
+
+Other plugins can add their own button to the row of Copy and share buttons. Check that the hooks exist with `defined( 'QUOTEFRAMESHARE_EXTENSION_API' )` (it is `1` or higher).
+
+**On the page**, filter the buttons' HTML. Escape everything you add, and use `btn_style` so your button gets the same size as the others, including the Responsive panel's sizes:
+
+```php
+add_filter( 'quoteframeshare_action_buttons', function ( $buttons, $attributes, $context ) {
+	// $context: quote_text, cite_text, share_text, url, btn_style.
+	return $buttons . sprintf(
+		'<button type="button" class="my-button" style="%s" aria-label="%s">…</button>',
+		esc_attr( $context['btn_style'] ),
+		esc_attr__( 'My action', 'my-plugin' )
+	);
+}, 10, 3 );
+```
+
+**In the editor preview**, add the matching element with the `quoteframeshare.editorActions` JavaScript filter, so the preview looks like the page:
+
+```js
+wp.hooks.addFilter( 'quoteframeshare.editorActions', 'my-plugin/button', ( extra, attributes, style ) => [
+	...extra,
+	wp.element.createElement( 'span', { key: 'my-button', className: 'my-button', role: 'img', style, 'aria-label': 'My action' } ),
+] );
+```
+
+Add your own block attributes with the `block_type_metadata` filter on `satya/quoteframeshare`, and keep them prefixed. The block's name never changes.
+
+---
+
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the local setup and the checks to run, and [SECURITY.md](SECURITY.md) to report a vulnerability privately.

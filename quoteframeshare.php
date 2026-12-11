@@ -11,6 +11,8 @@
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Text Domain: quoteframeshare-blockquote-share-copy
+ *
+ * @package QuoteFrameShare
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
