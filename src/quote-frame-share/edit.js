@@ -7,6 +7,7 @@ import {
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
+import { applyFilters } from '@wordpress/hooks';
 import {
 	RichText,
 	InspectorControls,
@@ -459,22 +460,41 @@ export default function Edit( { attributes, setAttributes } ) {
 						'quoteframeshare-blockquote-share-copy'
 					) }
 				/>
-				<RichText
-					tagName="cite"
-					value={ citation }
-					onChange={ ( val ) => setAttributes( { citation: val } ) }
-					placeholder={ __(
-						'Citation (optional)',
-						'quoteframeshare-blockquote-share-copy'
-					) }
-					style={ {
-						// A custom property, as on the page (see style.scss).
-						'--qfs-cite': `${ citationFontSize }px`,
-						fontFamily: citationFontFamily,
-						fontWeight: citationFontWeight,
-						color: citationColor,
-					} }
-				/>
+				{
+					/**
+					 * Filters the citation in the editor preview, so add-ons can
+					 * wrap it (an author photo beside it, a role under it): the
+					 * editor's match for the PHP filter
+					 * quoteframeshare_citation_html.
+					 *
+					 * @since 3.2.10
+					 *
+					 * @param {Element} element    The citation's RichText.
+					 * @param {Object}  attributes Block attributes.
+					 */
+					applyFilters(
+						'quoteframeshare.editorCitation',
+						<RichText
+							tagName="cite"
+							value={ citation }
+							onChange={ ( val ) =>
+								setAttributes( { citation: val } )
+							}
+							placeholder={ __(
+								'Citation (optional)',
+								'quoteframeshare-blockquote-share-copy'
+							) }
+							style={ {
+								// A custom property, as on the page (see style.scss).
+								'--qfs-cite': `${ citationFontSize }px`,
+								fontFamily: citationFontFamily,
+								fontWeight: citationFontWeight,
+								color: citationColor,
+							} }
+						/>,
+						attributes
+					)
+				}
 				{ hasQuote && (
 					<QfsActions
 						attributes={ attributes }

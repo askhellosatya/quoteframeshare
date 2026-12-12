@@ -173,6 +173,9 @@ Works with any modern WordPress theme.
 
 == Upgrade Notice ==
 
+= 3.3.0 =
+Adds support for add-ons such as QuoteFrameShare Pro, and keeps poem line breaks in shared text. No changes to your existing quotes.
+
 = 3.2.9 =
 Fixes "Attempt Block Recovery" on older quotes after moving posts with the WordPress Importer. Quotes that were already imported open normally after updating.
 

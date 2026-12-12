@@ -11,6 +11,8 @@
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Text Domain: quoteframeshare-blockquote-share-copy
+ *
+ * @package QuoteFrameShare
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,6 +24,14 @@ if ( ! defined( 'QUOTEFRAMESHARE_VERSION' ) ) {
 	 * Define the plugin version.
 	 */
 	define( 'QUOTEFRAMESHARE_VERSION', '3.2.9' );
+}
+
+if ( ! defined( 'QUOTEFRAMESHARE_EXTENSION_API' ) ) {
+	/**
+	 * Version of the hooks other plugins can use to extend the block, such as
+	 * the quoteframeshare_action_buttons filter. Raised when hooks are added.
+	 */
+	define( 'QUOTEFRAMESHARE_EXTENSION_API', 1 );
 }
 
 
@@ -105,7 +115,8 @@ add_filter( 'register_block_type_args', 'quoteframeshare_block_type_args', 10, 2
  * @return string
  */
 function quoteframeshare_plain_text( $html ) {
-	$text = trim( wp_strip_all_tags( (string) $html ) );
+	// Line breaks (poems, couplets) become new lines, not run-together words.
+	$text = trim( wp_strip_all_tags( (string) preg_replace( '/<br\s*\/?>/i', "\n", (string) $html ) ) );
 	return '' === $text ? '' : trim( html_entity_decode( wptexturize( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 }
 
@@ -354,7 +365,18 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		if ( $a['citationColor'] ) {
 			$cite_style .= 'color:' . $a['citationColor'] . ';';
 		}
-		$html .= '<cite style="' . esc_attr( safecss_filter_attr( $cite_style ) ) . '">' . wp_kses_post( $a['citation'] ) . '</cite>';
+		$cite_html = '<cite style="' . esc_attr( safecss_filter_attr( $cite_style ) ) . '">' . wp_kses_post( $a['citation'] ) . '</cite>';
+
+		/**
+		 * Filters the citation's HTML, so add-ons can wrap it, such as an
+		 * author photo beside it or a role under it. Escape everything you add.
+		 *
+		 * @since 3.2.10
+		 *
+		 * @param string $cite_html  The <cite> element.
+		 * @param array  $attributes Block attributes, with defaults.
+		 */
+		$html .= (string) apply_filters( 'quoteframeshare_citation_html', $cite_html, $a );
 	}
 
 	// A citation on its own is shown without Copy or share buttons.
@@ -378,7 +400,9 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		);
 	}
 
-	$text = '' !== $quote_text ? '“' . $quote_text . '”' : '';
+	// Share links can't carry line breaks (esc_url() strips them), so the lines
+	// of a poem are joined with " / ", the usual way to quote verse inline.
+	$text = '' !== $quote_text ? '“' . preg_replace( '/\s*\n\s*/', ' / ', $quote_text ) . '”' : '';
 	if ( '' !== $cite_text ) {
 		$text .= ( '' !== $text ? ' ' : '' ) . '— ' . $cite_text;
 	}
@@ -406,6 +430,37 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 			quoteframeshare_icon( $a[ $info[2] ], $info[3] )
 		);
 	}
+
+	/**
+	 * Filters the Copy and share buttons of one quote, so other plugins can
+	 * add their own button to the row. Escape everything you add.
+	 *
+	 * @since 3.2.10
+	 *
+	 * @param string $buttons    Buttons HTML.
+	 * @param array  $attributes Block attributes, with defaults.
+	 * @param array  $context {
+	 *     About the quote.
+	 *
+	 *     @type string $quote_text Quote as plain text.
+	 *     @type string $cite_text  Citation as plain text.
+	 *     @type string $share_text Text the share buttons send (quote and citation).
+	 *     @type string $url        URL of the page being shared.
+	 *     @type string $btn_style  Inline style that sizes a button like the others.
+	 * }
+	 */
+	$buttons = (string) apply_filters(
+		'quoteframeshare_action_buttons',
+		$buttons,
+		$a,
+		array(
+			'quote_text' => $quote_text,
+			'cite_text'  => $cite_text,
+			'share_text' => $text,
+			'url'        => $url,
+			'btn_style'  => $btn_size,
+		)
+	);
 
 	if ( '' !== $buttons ) {
 		$html .= '<div class="qfs-actions">' . $buttons . '</div>';

@@ -6,7 +6,8 @@
 		'wp-components',
 		'wp-data',
 		'wp-element',
+		'wp-hooks',
 		'wp-i18n'
 	),
-	'version' => '0c73bded6f9be3bedda7'
+	'version' => '9182ee71ada218be85ea'
 );
