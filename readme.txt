@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/paypalme/hellosatya
 Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 3.2.9
+Stable tag: 3.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,6 +81,12 @@ Works with any modern WordPress theme.
 7. On the page: the same quotes on desktop and on a phone, where the Responsive settings make the text and buttons smaller.
 
 == Changelog ==
+
+= 3.3.0 =
+
+* New: add-ons such as QuoteFrameShare Pro can add their own buttons next to Copy and the share buttons.
+* Improved: quotes placed side by side, in a grid, a row or columns, keep their buttons on one line at the bottom.
+* Improved: poems and couplets keep their line breaks when a quote is copied or shared.
 
 = 3.2.9 =
 
@@ -172,6 +178,9 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.3.0 =
+Add-ons such as QuoteFrameShare Pro can add their own buttons, poems keep their line breaks when shared, and quotes side by side line up their buttons. Your existing quotes are unchanged.
 
 = 3.2.9 =
 Fixes "Attempt Block Recovery" on older quotes after moving posts with the WordPress Importer. Quotes that were already imported open normally after updating.

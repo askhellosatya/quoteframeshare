@@ -1,4 +1,5 @@
 import { __, sprintf } from '@wordpress/i18n';
+import { applyFilters } from '@wordpress/hooks';
 
 import iconData from './icons.json';
 
@@ -50,7 +51,27 @@ export default function QfsActions( { attributes, onCopy } ) {
 	const style = { '--qfs-btn': `${ size }px` };
 	const shown = NETWORKS.filter( ( [ , key ] ) => attributes[ key ] );
 
-	if ( ! attributes.showCopy && ! shown.length ) {
+	/**
+	 * Filters extra buttons shown after Copy and the share buttons in the
+	 * editor preview: the editor's match for the PHP filter
+	 * quoteframeshare_action_buttons. Give each element a key, and size it
+	 * with `style` like the other buttons.
+	 *
+	 * @since 3.2.10
+	 *
+	 * @param {Element[]} extra      Extra buttons (none by default).
+	 * @param {Object}    attributes Block attributes.
+	 * @param {Object}    style      Inline style that sizes a button like the others.
+	 */
+	const extra = applyFilters(
+		'quoteframeshare.editorActions',
+		[],
+		attributes,
+		style
+	);
+	const extras = Array.isArray( extra ) ? extra : [];
+
+	if ( ! attributes.showCopy && ! shown.length && ! extras.length ) {
 		return null;
 	}
 
@@ -91,6 +112,7 @@ export default function QfsActions( { attributes, onCopy } ) {
 					/>
 				</span>
 			) ) }
+			{ extras }
 		</div>
 	);
 }

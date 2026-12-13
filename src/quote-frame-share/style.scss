@@ -294,3 +294,26 @@
         @include qfs-device-overrides(m);
     }
 }
+
+// Quotes side by side (a Grid or Row group, or Columns): each quote fills its
+// cell and its buttons sit on one line at the bottom, however long the quote.
+:where(.is-layout-grid, .is-layout-flex) > .wp-block-satya-quoteframeshare.qfs-blockquote,
+.wp-block-column > .wp-block-satya-quoteframeshare.qfs-blockquote:only-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.wp-block-column:has(> .wp-block-satya-quoteframeshare.qfs-blockquote:only-child) {
+    display: flex;
+    flex-direction: column;
+}
+
+.wp-block-column > .wp-block-satya-quoteframeshare.qfs-blockquote:only-child {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+}
+
+:where(.is-layout-grid, .is-layout-flex, .wp-block-column) > .wp-block-satya-quoteframeshare.qfs-blockquote > .qfs-actions {
+    margin-top: auto;
+    padding-top: 2em;
+}
