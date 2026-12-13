@@ -84,7 +84,8 @@ Works with any modern WordPress theme.
 
 = 3.3.0 =
 
-* Let other plugins add a button next to Copy and the share buttons
+* New: add-ons such as QuoteFrameShare Pro can add their own buttons next to Copy and the share buttons.
+* Improved: quotes placed side by side, in a grid, a row or columns, keep their buttons on one line at the bottom.
 
 = 3.2.9 =
 
