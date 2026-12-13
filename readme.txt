@@ -86,6 +86,7 @@ Works with any modern WordPress theme.
 
 * New: add-ons such as QuoteFrameShare Pro can add their own buttons next to Copy and the share buttons.
 * Improved: quotes placed side by side, in a grid, a row or columns, keep their buttons on one line at the bottom.
+* Improved: poems and couplets keep their line breaks when a quote is copied or shared.
 
 = 3.2.9 =
 
@@ -179,7 +180,7 @@ Works with any modern WordPress theme.
 == Upgrade Notice ==
 
 = 3.3.0 =
-Adds support for add-ons such as QuoteFrameShare Pro, and keeps poem line breaks in shared text. No changes to your existing quotes.
+Add-ons such as QuoteFrameShare Pro can add their own buttons, poems keep their line breaks when shared, and quotes side by side line up their buttons. Your existing quotes are unchanged.
 
 = 3.2.9 =
 Fixes "Attempt Block Recovery" on older quotes after moving posts with the WordPress Importer. Quotes that were already imported open normally after updating.
