@@ -59,7 +59,7 @@ Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mob
 Absolutely. Toggle each icon in block settings.
 
 = Why does Facebook share only the link, not the quote? =
-Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
+Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. So the Facebook button also copies the quote and its author for you: paste it into your post. WhatsApp, Telegram and X share the quote text with the link.
 
 = Does it support Hindi or Unicode text? =
 Yes, any language or script is supported.
