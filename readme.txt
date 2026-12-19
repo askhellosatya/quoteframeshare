@@ -24,7 +24,7 @@ Guides, a live demo and support: [quoteframeshare.com](https://quoteframeshare.c
 - **Fast & Easy:** Add stylish, responsive blockquotes in seconds.
 - **Increase Engagement:** Let visitors copy or share quotes via Facebook, WhatsApp, Telegram, and X (Twitter).
 - **Fully Customizable:** Adjust fonts, colors, borders, and more to match your site.
-- **Private by Design:** 100% open source, no tracking, no upsells, no external assets.
+- **Private by Design:** 100% open source, no tracking, no ads, no external assets.
 - **SEO & Accessibility:** Clean markup, accessible controls, and mobile ready.
 
 == Features ==
@@ -90,6 +90,14 @@ Works with any modern WordPress theme.
 7. On the page: the same quotes on desktop and on a phone, where the Responsive settings make the text and buttons smaller.
 
 == Changelog ==
+
+= 3.4.0 =
+
+* Improved: the block's Background and Text colour settings show straight away in the Styles tab, with no extra click.
+* Improved: share buttons can be as small as 24px.
+* Improved: the Facebook button also copies the quote and its author, ready to paste into your post, because Facebook only takes the link.
+* Improved: the X button always shows the X logo. The old Twitter bird icons are gone, and quotes that used them now show the X logo.
+* New: a "Pro features" link on the Plugins screen and a closed panel at the end of the block settings point to the optional QuoteFrameShare Pro add-on. Only people who can install plugins see them, you can hide the panel, and nothing in this plugin is locked.
 
 = 3.3.0 =
 
@@ -187,6 +195,9 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.4.0 =
+Easier colour settings, buttons down to 24px, and the Facebook button now copies the quote for you. Quotes that used the old Twitter bird icon now show the X logo; everything else in your quotes is unchanged.
 
 = 3.3.0 =
 Add-ons such as QuoteFrameShare Pro can add their own buttons, poems keep their line breaks when shared, and quotes side by side line up their buttons. Your existing quotes are unchanged.
