@@ -427,7 +427,7 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 			wp_enqueue_script( 'quoteframeshare-frontend' );
 			$copies = sprintf(
 				' data-copied="%s"',
-				esc_attr__( 'Quote copied. Paste it into your Facebook post.', 'quoteframeshare-blockquote-share-copy' )
+				esc_attr__( 'Quote copied, paste it in your post', 'quoteframeshare-blockquote-share-copy' )
 			);
 		}
 		$buttons .= sprintf(

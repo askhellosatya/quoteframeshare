@@ -174,6 +174,22 @@
         &.qfs-copy-failed {
             animation: none;
         }
+
+        // The note after a Facebook share: one small line, not a banner, and
+        // shown long enough to read before the reader switches tabs.
+        &.qfs-copy-hint {
+            padding: 0.35em 0.9em;
+            border-radius: 999px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1.4;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            animation: none;
+        }
     }
 }
 

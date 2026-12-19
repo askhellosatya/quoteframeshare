@@ -60,9 +60,11 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		actions.appendChild( status );
 		let timer;
 
-		function announce( message, isError ) {
+		// isHint: the short one-line note after a Facebook share.
+		function announce( message, isError, isHint ) {
 			clearTimeout( timer );
 			status.classList.toggle( 'qfs-copy-failed', !! isError );
+			status.classList.toggle( 'qfs-copy-hint', !! isHint );
 			status.classList.add( 'is-visible' );
 			actions.classList.add( 'qfs-has-message' );
 			// Empty first, then set: repeating the same message is announced again.
@@ -76,7 +78,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 					actions.classList.remove( 'qfs-has-message' );
 					status.textContent = '';
 				},
-				isError ? 4000 : 1500
+				isError || isHint ? 4000 : 1500
 			);
 		}
 
@@ -114,7 +116,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			facebookBtn.addEventListener( 'click', function () {
 				copyText( quoteText() ).then(
 					function () {
-						announce( facebookBtn.dataset.copied );
+						announce( facebookBtn.dataset.copied, false, true );
 					},
 					function () {}
 				);
