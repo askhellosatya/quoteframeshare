@@ -1,7 +1,7 @@
 === QuoteFrameShare – Beautiful Blockquotes with Citation, Copy & Social Share ===
 Contributors: hellosatya, bhargavbhandari90, hchouhan, mkrndmane
 Donate link: https://www.paypal.com/paypalme/hellosatya
-Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
+Tags: blockquote, pull quote, quotes, social share, gutenberg
 Requires at least: 6.5
 Tested up to: 7.2
 Stable tag: 3.3.0
@@ -18,6 +18,8 @@ Add stylish quotes with citation, copy, and social share. Lightweight, privacy-f
 **QuoteFrameShare** is a modern WordPress quote plugin and Gutenberg block that lets you add elegant blockquotes with optional citations, copy-to-clipboard, and social share buttons.
 Designed for content creators, poets, authors, and storytellers, it’s perfect for showcasing quotes, testimonials, verses, or bite-sized wisdom.
 Lightweight, privacy-first, and compatible with any theme — this block plugin delivers fast performance without bloat or tracking. Whether you're sharing words that inspire or insights that convert, QuoteFrameShare helps you do it beautifully.
+
+Guides, a live demo and support: [quoteframeshare.com](https://quoteframeshare.com/).
 
 - **Fast & Easy:** Add stylish, responsive blockquotes in seconds.
 - **Increase Engagement:** Let visitors copy or share quotes via Facebook, WhatsApp, Telegram, and X (Twitter).
@@ -40,6 +42,10 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 * **Multilingual:** Compatible with any language or script.
 * **Bundled Assets:** No external requests—for privacy and speed.
 
+= QuoteFrameShare Pro (optional) =
+
+Everything above is free and stays free. [QuoteFrameShare Pro](https://quoteframeshare.com/pro/) is a separate, paid add-on that adds sharing a quote as an image, a reusable quote library, quote of the day, quote templates such as Poetry / Shayari, and private share stats. You don't need it to use this plugin.
+
 == Installation ==
 
 1. In WordPress, go to Plugins → Add New and search for "QuoteFrameShare", or download the zip from the latest GitHub release.
@@ -60,6 +66,9 @@ Absolutely. Toggle each icon in block settings.
 
 = Why does Facebook share only the link, not the quote? =
 Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
+
+= Is there a Pro version? =
+Yes, an optional paid add-on called [QuoteFrameShare Pro](https://quoteframeshare.com/pro/). Nothing in this plugin is locked or limited without it. This plugin mentions Pro in only two places, and only to people who can install plugins: a "Pro features" link in its row on the Plugins screen, and a closed "More with QuoteFrameShare Pro" panel at the end of the block's settings, which you can hide for good with "Hide this". Both disappear once Pro is active.
 
 = Does it support Hindi or Unicode text? =
 Yes, any language or script is supported.

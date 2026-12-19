@@ -16,6 +16,7 @@ import {
 import QfsActions from './actions';
 import { responsiveVars } from './utils/responsive';
 import ResponsivePanel from './responsive-panel';
+import ProPanel from './pro-panel';
 
 /**
  * Colors, typography, spacing, border and shadow for the quote use core block
@@ -300,6 +301,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
+				<ProPanel />
 			</InspectorControls>
 
 			<InspectorControls group="styles">

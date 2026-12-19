@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: QuoteFrameShare – Beautiful Blockquotes with Citation, Copy & Social Share
- * Description: Easily add bordered blockquotes with citations. Copy or share quotes on social media in one click. Lightweight, SEO-friendly Gutenberg plugin for beginners.
+ * Description: Easily add bordered blockquotes with citations. Copy or share quotes on social media in one click. Lightweight, SEO-friendly Gutenberg plugin for beginners. An optional Pro add-on adds quote images and a quote library.
  * Version: 3.3.0
  * Author: Satyam Vishwakarma (Satya)
  * Author URI: https://profiles.wordpress.org/hellosatya/
- * Plugin URI: https://wordpress.org/plugins/quoteframeshare-blockquote-share-copy/
+ * Plugin URI: https://quoteframeshare.com/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.5
@@ -52,6 +52,67 @@ function quoteframeshare_register_assets() {
 	);
 }
 add_action( 'init', 'quoteframeshare_register_assets', 9 );
+
+/**
+ * Where to read about the optional QuoteFrameShare Pro add-on.
+ *
+ * @return string
+ */
+function quoteframeshare_pro_url() {
+	return 'https://quoteframeshare.com/pro/';
+}
+
+/**
+ * Whether the QuoteFrameShare Pro add-on is active. Every mention of Pro in
+ * this plugin hides when it is.
+ *
+ * @return bool
+ */
+function quoteframeshare_pro_active() {
+	return defined( 'QFS_PRO_VERSION' );
+}
+
+/**
+ * A "Pro features" link in this plugin's row on the Plugins screen, next to
+ * "View details". Only that link: no notice, no colour, nothing elsewhere.
+ *
+ * @param string[] $links Row meta links.
+ * @param string   $file  Plugin file of the row.
+ * @return string[]
+ */
+function quoteframeshare_row_meta( $links, $file ) {
+	if ( plugin_basename( __FILE__ ) === $file && ! quoteframeshare_pro_active() ) {
+		$links[] = sprintf(
+			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s<span class="screen-reader-text"> %3$s</span></a>',
+			esc_url( quoteframeshare_pro_url() ),
+			esc_html__( 'Pro features', 'quoteframeshare-blockquote-share-copy' ),
+			esc_html__( '(opens in a new tab)', 'quoteframeshare-blockquote-share-copy' )
+		);
+	}
+	return $links;
+}
+add_filter( 'plugin_row_meta', 'quoteframeshare_row_meta', 10, 2 );
+
+/**
+ * Tell the block editor whether to offer the "More with QuoteFrameShare Pro"
+ * panel: only to people who can install plugins, and only without Pro. Each
+ * person can hide it for good from the panel itself.
+ *
+ * @return void
+ */
+function quoteframeshare_editor_data() {
+	wp_add_inline_script(
+		'satya-quoteframeshare-editor-script',
+		'window.quoteframeshareEditor = ' . wp_json_encode(
+			array(
+				'showPro' => ! quoteframeshare_pro_active() && current_user_can( 'install_plugins' ),
+				'proUrl'  => quoteframeshare_pro_url(),
+			)
+		) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'quoteframeshare_editor_data' );
 
 /**
  * Register the QuoteFrameShare block.
