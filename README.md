@@ -12,7 +12,9 @@
 
 ![QuoteFrameShare demo: styling a quote in the block editor, previewing it on tablet and phone, copying it, and moving through the share buttons with the keyboard](.github/assets/demo.gif)
 
-**[Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/quoteframeshare/main/.wordpress-org/blueprints/blueprint.json)** (WordPress Playground, no setup) · **[Get it on WordPress.org](https://wordpress.org/plugins/quoteframeshare-blockquote-share-copy/)**
+**[Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/quoteframeshare/main/.wordpress-org/blueprints/blueprint.json)** (WordPress Playground, no setup) · **[Get it on WordPress.org](https://wordpress.org/plugins/quoteframeshare-blockquote-share-copy/)** · **[See QuoteFrameShare Pro](https://quoteframeshare.com/pro/)**
+
+Guides, live examples and support: **[quoteframeshare.com](https://quoteframeshare.com/)**
 
 ---
 
@@ -36,7 +38,7 @@
 - **Width panel:** the block's maximum width.
 - **Responsive panel:** Desktop, Tablet (up to 1024px) and Mobile (up to 600px) tabs; picking one switches the editor preview to that device.
 - **Copy to clipboard** with a "Copied!" message, and a fallback for pages or browsers without the Clipboard API.
-- **Share buttons** for Facebook, WhatsApp, Telegram and X, each on or off per block, with a choice of icon and button size.
+- **Share buttons** for Facebook, WhatsApp, Telegram and X, each on or off per block, with a choice of icon and button size, down to 24px.
 - **Any language or script**, translation-ready.
 - **Themable:** restyle the buttons with `--qfs-copy-bg`, `--qfs-facebook-bg`, `--qfs-whatsapp-bg`, `--qfs-telegram-bg` and `--qfs-x-bg`.
 
@@ -49,6 +51,51 @@
 3. **Settings tab:** choose which buttons to show, their icons and size.
 4. **Styles tab:** colors, typography, spacing, border and shadow, plus the Citation, Width and Responsive panels.
 5. Publish. Visitors can copy the quote or share it with one click.
+
+---
+
+## QuoteFrameShare Pro
+
+Everything above is free and stays free. **[QuoteFrameShare Pro](https://quoteframeshare.com/pro/)** is an optional add-on for people who publish a lot of quotes. It works on top of this plugin, so the quotes you already have carry straight over.
+
+**[Try all of Pro in your browser](https://quoteframeshare.com/?qfs_demo=1)** (a practice site in WordPress Playground, no sign-up and no card) · **[See Pro and pricing](https://quoteframeshare.com/pro/)**
+
+![The Shared image settings in QuoteFrameShare Pro, with size, look and branding choices and a live preview](https://quoteframeshare.com/wp-content/uploads/2026/12/qfs-pro-settings-shared-image.webp)
+
+### What Pro adds
+
+- **[Share as image](https://quoteframeshare.com/documentation/share-as-image/):** one tap turns a quote into a square, portrait or landscape picture with your logo, site name and address. It's made in the reader's browser, so nothing is uploaded. You can download the picture from the editor too.
+- **[Quote library](https://quoteframeshare.com/documentation/quote-library/):** save a quote once, with its source link and topics, and use it in any post. Edit it and every post that uses it updates.
+- **[Quote of the day](https://quoteframeshare.com/documentation/quote-of-the-day/):** a different library quote every day, or on every visit, as a block or a shortcode.
+- **[Seven templates](https://quoteframeshare.com/documentation/templates/):** Author card, Editorial, Social card, Daily card, Dark spotlight, Poetry / Shayari and Book excerpt, with an author photo and a role line.
+- **[Six button looks and three shapes](https://quoteframeshare.com/documentation/share-options/):** Solid, Outline, Soft, Icon only, Match the text, or Icon and label, in rounded, circle or square. Set one for the whole site or for a single quote.
+- **Five more networks:** Pinterest, Instagram, Threads, Bluesky and LinkedIn, with your own hashtags and X username.
+- **Links to the exact quote:** shared links open at the quote itself, not at the top of a long post.
+- **[Private share stats](https://quoteframeshare.com/documentation/share-stats/):** see which quotes readers copy and share, counted in your own database with no cookies.
+- **Easier to tap and see:** tap areas of at least 44 × 44 px, a focus ring in each button's own color, and deeper shades where a brand color is too pale.
+
+### Free and Pro, side by side
+
+| | Free | Pro |
+|---|:---:|:---:|
+| Quote block with citation and full style controls | ✅ | ✅ |
+| Copy, Facebook, WhatsApp, Telegram and X buttons | ✅ | ✅ |
+| Tablet and mobile settings | ✅ | ✅ |
+| Keyboard, screen reader and right-to-left support | ✅ | ✅ |
+| Share a quote as an image, with your branding | | ✅ |
+| Quote library, quote of the day and random quotes | | ✅ |
+| Seven templates | | ✅ |
+| Six button looks and three shapes | | ✅ |
+| Pinterest, Instagram, Threads, Bluesky and LinkedIn | | ✅ |
+| Links to the exact quote | | ✅ |
+| Private share stats | | ✅ |
+| Support | [Forum](https://wordpress.org/support/plugin/quoteframeshare-blockquote-share-copy/) | Email |
+
+### Pricing
+
+One plan with everything in it, from **$39.99 a year** for one site, with 5-site, 50-site and lifetime options. Every purchase has a 14-day money-back guarantee, and Pro keeps working if your licence ends. [See all prices](https://quoteframeshare.com/pro/#pricing) or read [what's new in Pro](https://quoteframeshare.com/pro/changelog/).
+
+Not sure you need it? Many sites don't: [free vs Pro, an honest comparison](https://quoteframeshare.com/quoteframeshare-free-vs-pro/).
 
 ---
 
@@ -88,7 +135,7 @@
 
 - **Copy** copies the quote and the citation as shown on the page, curly quotes included.
 - **WhatsApp, Telegram and X** share the quote, the citation and the page link.
-- **Facebook** shares the page link; Facebook builds the post from the page's own title, description and image and ignores any text a share button sends.
+- **Facebook** shares the page link; Facebook builds the post from the page's own title, description and image and ignores any text a share button sends. So the button also copies the quote and its author, ready to paste into the post.
 - The links are written into the page by the server, so they work in feeds, through the REST API and without JavaScript.
 
 ---
@@ -105,7 +152,10 @@ Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mob
 Absolutely. Toggle each icon in the block's settings.
 
 **Why does Facebook share only the link, not the quote?**  
-Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
+Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. So the Facebook button also copies the quote and its author for you to paste. WhatsApp, Telegram and X share the quote text with the link.
+
+**Is there a Pro version?**  
+Yes, an optional paid add-on: [QuoteFrameShare Pro](https://quoteframeshare.com/pro/). Nothing in this plugin is locked or limited without it.
 
 **Does it support Hindi or Unicode text?**  
 Yes, any language or script is supported.
@@ -132,6 +182,8 @@ Yes, with any modern WordPress theme.
 
 The full changelog is in [`readme.txt`](readme.txt) and on the [releases page](https://github.com/askhellosatya/quoteframeshare/releases). Recent highlights:
 
+- **3.4.0:** The Facebook button also copies the quote and its author; background and text color show straight away in the Styles tab; share buttons can be as small as 24px; the X button always shows the X logo.
+- **3.3.0:** Add-ons can add their own buttons; quotes side by side line up their buttons; poems keep their line breaks when copied or shared.
 - **3.2.9:** Older quotes moved with the WordPress Importer open without "Attempt Block Recovery".
 - **3.2.8:** "Copied!" always shows on its own row under the buttons.
 - **3.2.7:** Themes can restyle the quote without `!important`; a smaller package.
@@ -191,7 +243,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 
 ## Support & Feedback
 
-For issues, feature requests or questions, [open an issue](https://github.com/askhellosatya/quoteframeshare/issues) on GitHub.
+For issues, feature requests or questions, [open an issue](https://github.com/askhellosatya/quoteframeshare/issues) on GitHub. The [guides](https://quoteframeshare.com/documentation/) answer most questions, and Pro customers can [write to us](https://quoteframeshare.com/pro/contact/).
 
 ---
 
