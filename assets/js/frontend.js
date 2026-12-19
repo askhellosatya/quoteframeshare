@@ -1,5 +1,6 @@
 /**
- * QuoteFrameShare front end: the Copy button.
+ * QuoteFrameShare front end: the Copy button, and the copy that goes with the
+ * Facebook button (Facebook takes only the link, never the quote's text).
  *
  * The server renders everything else (quoteframeshare_render_quote() in
  * quoteframeshare.php): the share links, the labels and the icons.
@@ -39,7 +40,8 @@ document.addEventListener( 'DOMContentLoaded', function () {
 
 	document.querySelectorAll( '.qfs-blockquote' ).forEach( function ( block ) {
 		const copyBtn = block.querySelector( '.qfs-copy' );
-		if ( ! copyBtn ) {
+		const facebookBtn = block.querySelector( '.qfs-facebook[data-copied]' );
+		if ( ! copyBtn && ! facebookBtn ) {
 			return;
 		}
 
@@ -58,9 +60,11 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		actions.appendChild( status );
 		let timer;
 
-		function announce( message, isError ) {
+		// isHint: the short one-line note after a Facebook share.
+		function announce( message, isError, isHint ) {
 			clearTimeout( timer );
 			status.classList.toggle( 'qfs-copy-failed', !! isError );
+			status.classList.toggle( 'qfs-copy-hint', !! isHint );
 			status.classList.add( 'is-visible' );
 			actions.classList.add( 'qfs-has-message' );
 			// Empty first, then set: repeating the same message is announced again.
@@ -74,11 +78,11 @@ document.addEventListener( 'DOMContentLoaded', function () {
 					actions.classList.remove( 'qfs-has-message' );
 					status.textContent = '';
 				},
-				isError ? 4000 : 1500
+				isError || isHint ? 4000 : 1500
 			);
 		}
 
-		copyBtn.addEventListener( 'click', function () {
+		function quoteText() {
 			const quoteEl = block.querySelector( 'p' );
 			const citationEl = block.querySelector( 'cite' );
 			const quote = quoteEl ? quoteEl.innerText.trim() : '';
@@ -87,17 +91,36 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			if ( citation ) {
 				text += ( text ? '\n' : '' ) + '— ' + citation;
 			}
-			copyText( text ).then(
-				function () {
-					announce( copyBtn.dataset.copied || 'Copied!' );
-				},
-				function () {
-					announce(
-						copyBtn.dataset.copyFailed || 'Could not copy.',
-						true
-					);
-				}
-			);
-		} );
+			return text;
+		}
+
+		if ( copyBtn ) {
+			copyBtn.addEventListener( 'click', function () {
+				copyText( quoteText() ).then(
+					function () {
+						announce( copyBtn.dataset.copied || 'Copied!' );
+					},
+					function () {
+						announce(
+							copyBtn.dataset.copyFailed || 'Could not copy.',
+							true
+						);
+					}
+				);
+			} );
+		}
+
+		// The link still opens Facebook in a new tab; the copy happens alongside.
+		// A failed copy stays quiet: the share itself still works.
+		if ( facebookBtn ) {
+			facebookBtn.addEventListener( 'click', function () {
+				copyText( quoteText() ).then(
+					function () {
+						announce( facebookBtn.dataset.copied, false, true );
+					},
+					function () {}
+				);
+			} );
+		}
 	} );
 } );

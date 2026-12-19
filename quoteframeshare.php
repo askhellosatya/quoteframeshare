@@ -481,14 +481,25 @@ function quoteframeshare_render_quote( $attributes, $content = '', $block = null
 		if ( ! $a[ $info[0] ] ) {
 			continue;
 		}
+		// Facebook drops any text from a share link, so the front end also copies
+		// the quote when this button is clicked, ready to paste into the post.
+		$copies = '';
+		if ( 'facebook' === $network ) {
+			wp_enqueue_script( 'quoteframeshare-frontend' );
+			$copies = sprintf(
+				' data-copied="%s"',
+				esc_attr__( 'Quote copied, paste it in your post', 'quoteframeshare-blockquote-share-copy' )
+			);
+		}
 		$buttons .= sprintf(
-			'<a class="qfs-share qfs-%1$s" href="%2$s" target="_blank" rel="noopener noreferrer" style="%3$s" aria-label="%4$s">%5$s</a>',
+			'<a class="qfs-share qfs-%1$s" href="%2$s" target="_blank" rel="noopener noreferrer" style="%3$s" aria-label="%4$s"%6$s>%5$s</a>',
 			esc_attr( $network ),
 			esc_url( $urls[ $network ] ),
 			esc_attr( $btn_size ),
 			/* translators: %s: social network name, such as Facebook. */
 			esc_attr( sprintf( __( 'Share on %s (opens in a new tab)', 'quoteframeshare-blockquote-share-copy' ), $info[1] ) ),
-			quoteframeshare_icon( $a[ $info[2] ], $info[3] )
+			quoteframeshare_icon( $a[ $info[2] ], $info[3] ),
+			$copies
 		);
 	}
 

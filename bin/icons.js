@@ -24,8 +24,6 @@ const ICONS = {
 	'fa-telegram': 'brands/telegram',
 	'fa-paper-plane': 'solid/paper-plane',
 	'fa-x-twitter': 'brands/x-twitter',
-	'fa-twitter': 'brands/twitter',
-	'fa-twitter-square': 'brands/square-twitter',
 };
 
 const pkg = path.dirname(

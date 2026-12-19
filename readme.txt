@@ -65,7 +65,7 @@ Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mob
 Absolutely. Toggle each icon in block settings.
 
 = Why does Facebook share only the link, not the quote? =
-Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
+Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. So the Facebook button also copies the quote and its author for you: paste it into your post. WhatsApp, Telegram and X share the quote text with the link.
 
 = Is there a Pro version? =
 Yes, an optional paid add-on called [QuoteFrameShare Pro](https://quoteframeshare.com/pro/). Nothing in this plugin is locked or limited without it. This plugin mentions Pro in only two places, and only to people who can install plugins: a "Pro features" link in its row on the Plugins screen, and a closed "More with QuoteFrameShare Pro" panel at the end of the block's settings, which you can hide for good with "Hide this". Both disappear once Pro is active.

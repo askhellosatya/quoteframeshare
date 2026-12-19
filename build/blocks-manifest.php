@@ -23,7 +23,11 @@ return array(
 				'background' => true,
 				'text' => true,
 				'gradients' => true,
-				'link' => false
+				'link' => false,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
 			),
 			'typography' => array(
 				'fontSize' => true,
