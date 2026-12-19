@@ -42,7 +42,7 @@ Guides, a live demo and support: [quoteframeshare.com](https://quoteframeshare.c
 * **Multilingual:** Compatible with any language or script.
 * **Bundled Assets:** No external requests—for privacy and speed.
 
-= QuoteFrameShare Pro (optional) =
+= Want to do more with your quotes? Get QuoteFrameShare Pro =
 
 Everything above is free and stays free. [QuoteFrameShare Pro](https://quoteframeshare.com/pro/) is a separate, paid add-on that adds sharing a quote as an image, a reusable quote library, quote of the day, quote templates such as Poetry / Shayari, and private share stats. You don't need it to use this plugin.
 
