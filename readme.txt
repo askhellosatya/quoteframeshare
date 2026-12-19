@@ -1,7 +1,7 @@
 === QuoteFrameShare – Beautiful Blockquotes with Citation, Copy & Social Share ===
 Contributors: hellosatya, bhargavbhandari90, hchouhan, mkrndmane
 Donate link: https://www.paypal.com/paypalme/hellosatya
-Tags: blockquote, social share, gutenberg, copy to clipboard, quotes
+Tags: blockquote, pull quote, quotes, social share, gutenberg
 Requires at least: 6.5
 Tested up to: 7.2
 Stable tag: 3.3.0
@@ -19,10 +19,12 @@ Add stylish quotes with citation, copy, and social share. Lightweight, privacy-f
 Designed for content creators, poets, authors, and storytellers, it’s perfect for showcasing quotes, testimonials, verses, or bite-sized wisdom.
 Lightweight, privacy-first, and compatible with any theme — this block plugin delivers fast performance without bloat or tracking. Whether you're sharing words that inspire or insights that convert, QuoteFrameShare helps you do it beautifully.
 
+Guides, a live demo and support: [quoteframeshare.com](https://quoteframeshare.com/).
+
 - **Fast & Easy:** Add stylish, responsive blockquotes in seconds.
 - **Increase Engagement:** Let visitors copy or share quotes via Facebook, WhatsApp, Telegram, and X (Twitter).
 - **Fully Customizable:** Adjust fonts, colors, borders, and more to match your site.
-- **Private by Design:** 100% open source, no tracking, no upsells, no external assets.
+- **Private by Design:** 100% open source, no tracking, no ads, no external assets.
 - **SEO & Accessibility:** Clean markup, accessible controls, and mobile ready.
 
 == Features ==
@@ -39,6 +41,10 @@ Lightweight, privacy-first, and compatible with any theme — this block plugin 
 * **Mobile Friendly:** Touch-optimized, inline icons, fully responsive.
 * **Multilingual:** Compatible with any language or script.
 * **Bundled Assets:** No external requests—for privacy and speed.
+
+= QuoteFrameShare Pro (optional) =
+
+Everything above is free and stays free. [QuoteFrameShare Pro](https://quoteframeshare.com/pro/) is a separate, paid add-on that adds sharing a quote as an image, a reusable quote library, quote of the day, quote templates such as Poetry / Shayari, and private share stats. You don't need it to use this plugin.
 
 == Installation ==
 
@@ -59,7 +65,10 @@ Yes. Open the block's Styles tab and the Responsive panel. On the Tablet and Mob
 Absolutely. Toggle each icon in block settings.
 
 = Why does Facebook share only the link, not the quote? =
-Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. WhatsApp, Telegram and X share the quote text with the link.
+Facebook ignores any text a share button sends and builds the post from the page's own title, description and image. So the Facebook button also copies the quote and its author for you: paste it into your post. WhatsApp, Telegram and X share the quote text with the link.
+
+= Is there a Pro version? =
+Yes, an optional paid add-on called [QuoteFrameShare Pro](https://quoteframeshare.com/pro/). Nothing in this plugin is locked or limited without it. This plugin mentions Pro in only two places, and only to people who can install plugins: a "Pro features" link in its row on the Plugins screen, and a closed "More with QuoteFrameShare Pro" panel at the end of the block's settings, which you can hide for good with "Hide this". Both disappear once Pro is active.
 
 = Does it support Hindi or Unicode text? =
 Yes, any language or script is supported.
@@ -81,6 +90,14 @@ Works with any modern WordPress theme.
 7. On the page: the same quotes on desktop and on a phone, where the Responsive settings make the text and buttons smaller.
 
 == Changelog ==
+
+= 3.4.0 =
+
+* Improved: the block's Background and Text colour settings show straight away in the Styles tab, with no extra click.
+* Improved: share buttons can be as small as 24px.
+* Improved: the Facebook button also copies the quote and its author, ready to paste into your post, because Facebook only takes the link.
+* Improved: the X button always shows the X logo. The old Twitter bird icons are gone, and quotes that used them now show the X logo.
+* New: a "Pro features" link on the Plugins screen and a closed panel at the end of the block settings point to the optional QuoteFrameShare Pro add-on. Only people who can install plugins see them, you can hide the panel, and nothing in this plugin is locked.
 
 = 3.3.0 =
 
@@ -178,6 +195,9 @@ Works with any modern WordPress theme.
 - Initial release
 
 == Upgrade Notice ==
+
+= 3.4.0 =
+Easier colour settings, buttons down to 24px, and the Facebook button now copies the quote for you. Quotes that used the old Twitter bird icon now show the X logo; everything else in your quotes is unchanged.
 
 = 3.3.0 =
 Add-ons such as QuoteFrameShare Pro can add their own buttons, poems keep their line breaks when shared, and quotes side by side line up their buttons. Your existing quotes are unchanged.

@@ -20,7 +20,11 @@
       "background": true,
       "text": true,
       "gradients": true,
-      "link": false
+      "link": false,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
     },
     "typography": {
       "fontSize": true,

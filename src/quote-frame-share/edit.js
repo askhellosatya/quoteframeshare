@@ -16,6 +16,7 @@ import {
 import QfsActions from './actions';
 import { responsiveVars } from './utils/responsive';
 import ResponsivePanel from './responsive-panel';
+import ProPanel from './pro-panel';
 
 /**
  * Colors, typography, spacing, border and shadow for the quote use core block
@@ -40,7 +41,6 @@ export default function Edit( { attributes, setAttributes } ) {
 		showTelegram,
 		telegramIcon,
 		showX,
-		xIcon,
 		btnSize,
 		citationFontSize,
 		citationFontFamily,
@@ -256,50 +256,20 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ showX }
 						onChange={ ( val ) => setAttributes( { showX: val } ) }
 					/>
-					<SelectControl
-						label={ __(
-							'X (Twitter) Icon',
-							'quoteframeshare-blockquote-share-copy'
-						) }
-						value={ xIcon }
-						options={ [
-							{
-								label: __(
-									'X (Twitter)',
-									'quoteframeshare-blockquote-share-copy'
-								),
-								value: 'fa-x-twitter',
-							},
-							{
-								label: __(
-									'Twitter',
-									'quoteframeshare-blockquote-share-copy'
-								),
-								value: 'fa-twitter',
-							},
-							{
-								label: __(
-									'Twitter Square',
-									'quoteframeshare-blockquote-share-copy'
-								),
-								value: 'fa-twitter-square',
-							},
-						] }
-						onChange={ ( val ) => setAttributes( { xIcon: val } ) }
-					/>
 					<RangeControl
 						label={ __(
 							'Button Size (px)',
 							'quoteframeshare-blockquote-share-copy'
 						) }
 						value={ btnSize }
-						min={ 40 }
+						min={ 24 }
 						max={ 100 }
 						onChange={ ( val ) =>
 							setAttributes( { btnSize: val } )
 						}
 					/>
 				</PanelBody>
+				<ProPanel />
 			</InspectorControls>
 
 			<InspectorControls group="styles">
