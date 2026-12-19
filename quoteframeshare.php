@@ -2,7 +2,7 @@
 /**
  * Plugin Name: QuoteFrameShare – Beautiful Blockquotes with Citation, Copy & Social Share
  * Description: Easily add bordered blockquotes with citations. Copy or share quotes on social media in one click. Lightweight, SEO-friendly Gutenberg plugin for beginners. An optional Pro add-on adds quote images and a quote library.
- * Version: 3.3.0
+ * Version: 3.4.0
  * Author: Satyam Vishwakarma (Satya)
  * Author URI: https://profiles.wordpress.org/hellosatya/
  * Plugin URI: https://quoteframeshare.com/
@@ -23,7 +23,7 @@ if ( ! defined( 'QUOTEFRAMESHARE_VERSION' ) ) {
 	/**
 	 * Define the plugin version.
 	 */
-	define( 'QUOTEFRAMESHARE_VERSION', '3.3.0' );
+	define( 'QUOTEFRAMESHARE_VERSION', '3.4.0' );
 }
 
 if ( ! defined( 'QUOTEFRAMESHARE_EXTENSION_API' ) ) {
